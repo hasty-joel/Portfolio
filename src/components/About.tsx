@@ -3,9 +3,10 @@ import { motion, useInView } from 'motion/react';
 import { Award, GraduationCap, MapPin, Camera, Users, Palette, Code } from 'lucide-react';
 import { ABOUT_DATA } from '../data';
 import ScrollReveal from './ScrollReveal';
-import joelDesigning from '../assets/images/joel_designing_1783859912965.jpg';
-import stahizaClub from '../assets/images/stahiza_club_1783859927733.jpg';
-import joelCoding from '../assets/images/joel_coding_1783859943588.jpg';
+import joelPortrait from '../assets/images/joel_studio_avatar_1796685959361.jpg';
+import joelDesigning from '../assets/images/joel_designing_studio_1796685959190.jpg';
+import stahizaClub from '../assets/images/joel_stahiza_workshop_1796685960505.jpg';
+import joelCoding from '../assets/images/joel_coding_workspace_1796685960462.jpg';
 
 // Smooth animating counter component
 function AnimatedCounter({ value, suffix }: { value: number; suffix: string }) {
@@ -106,9 +107,9 @@ export default function About() {
                 {/* Styled Center Portrait visual with real photo */}
                 <div className="w-36 h-36 rounded-2xl overflow-hidden border-2 border-cyan-400/40 mx-auto relative shadow-[0_0_35px_rgba(6,182,212,0.3)] group-hover:scale-105 group-hover:border-cyan-300 transition-all duration-500">
                   <img
-                    src={joelCoding}
-                    alt="Atamba Joel coding"
-                    className="w-full h-full object-cover object-center brightness-95 group-hover:brightness-105 transition-all duration-500"
+                    src={joelPortrait}
+                    alt="Atamba Joel studio portrait"
+                    className="w-full h-full object-cover object-top brightness-95 group-hover:brightness-105 transition-all duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a]/70 via-transparent to-transparent pointer-events-none" />
                   <div className="absolute bottom-1.5 left-2 right-2 flex items-center justify-between text-[9px] font-mono text-cyan-300 bg-black/60 backdrop-blur-xs px-2 py-0.5 rounded">
