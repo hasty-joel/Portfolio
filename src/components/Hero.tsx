@@ -4,7 +4,6 @@ import { ArrowRight, Download, Send, X, Lock, Code2, MapPin } from 'lucide-react
 import Magnetic from './Magnetic';
 import { HERO_DATA } from '../data';
 import { downloadProfessionalCV } from '../utils/pdfGenerator';
-import joelStudioPortrait from '../assets/images/joel_studio_avatar_1796685959361.jpg';
 
 export default function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -347,14 +346,15 @@ export default function Hero() {
               {/* Center Studio Portrait Subject */}
               <div className="absolute inset-0 z-10 overflow-hidden">
                 <img
-                  src={joelStudioPortrait}
+                  src="/assets/aistudio/Futuristic_Developer_Portfolio_Portrait_de86ced4.webp"
                   alt="Atamba Joel - Software Engineer & UI/UX Designer studio portrait"
                   referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04] contrast-[1.04]"
+                  className="w-full h-full object-cover object-[50%_10%] scale-[1.24] transition-transform duration-700 ease-out group-hover:scale-[1.28] contrast-[1.04]"
                 />
-                {/* Studio Contrast & Edge Scrims */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#050811] via-[#050811]/20 to-transparent pointer-events-none" />
-                <div className="absolute inset-0 bg-gradient-to-r from-[#050811]/60 via-transparent to-[#050811]/50 pointer-events-none" />
+                {/* Studio Contrast & Corner Scrims to isolate portrait cleanly */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#050811] via-[#050811]/25 to-transparent pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-r from-[#050811]/85 via-transparent to-[#050811]/65 pointer-events-none" />
+                <div className="absolute top-0 right-0 w-44 h-44 bg-[radial-gradient(circle_at_90%_18%,#050811_0%,rgba(5,8,17,0.85)_42%,transparent_75%)] pointer-events-none" />
                 <div className="absolute bottom-0 left-0 right-0 h-28 bg-gradient-to-t from-[#050811] via-[#050811]/80 to-transparent pointer-events-none" />
               </div>
 

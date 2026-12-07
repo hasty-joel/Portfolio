@@ -1,4 +1,5 @@
 import { Project, Experience, Certificate, Testimonial, SkillCategory } from './types';
+import dwayzfxPreview from './assets/images/dwayzfx_preview.jpg';
 
 export const HERO_DATA = {
   name: "ATAMBA JOEL",
@@ -36,6 +37,21 @@ export const SKILLS_DATA: SkillCategory[] = [
 ];
 
 export const PROJECTS_DATA: Project[] = [
+  {
+    id: "dwayzfx-academy",
+    name: "DWAYZ Forex Academy",
+    description: "Structured Forex trading education platform in Uganda focused on market structure, trading psychology, and disciplined risk management.",
+    longDescription: "Full-stack educational platform built for DWAYZ Forex Academy in Uganda. Features a multi-tier curriculum spanning Forex Foundations, Trading Psychology, and a complete 9-module masterclass covering market structure, candlestick analysis, supply & demand, fair value gaps, and risk management with UGX enrollment and WhatsApp onboarding.",
+    image: dwayzfxPreview,
+    tags: ["React", "TypeScript", "Tailwind CSS", "UI/UX Design", "Supabase", "Motion", "SEO Schema"],
+    liveUrl: "https://dwayzfx.com",
+    highlights: [
+      "Tiered curriculum showcasing Free Foundations, Trading Psychology, and 9-Module Full Course (UGX)",
+      "Editorial deep-navy and gold visual system with Playfair Display & Plus Jakarta Sans",
+      "Schema.org EducationalOrganization & Course structured data for Google rich results",
+      "Supabase-backed workflows with seamless WhatsApp student onboarding and responsive layout"
+    ]
+  },
   {
     id: "aura-design-system",
     name: "Aura UI Design System",
