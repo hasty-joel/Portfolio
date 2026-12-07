@@ -107,11 +107,20 @@ export default function GitHubTracker() {
   };
 
   return (
-    <section id="github" className="py-24 bg-[#070b19] relative overflow-hidden">
+    <section id="github" className="py-24 bg-[#070b19] relative isolate overflow-hidden">
+      {/* Layered Section Background Gradient */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none z-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 75% 50% at 20% 50%, color-mix(in srgb, var(--cyan-400) 12%, transparent), transparent 70%), linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--sky-950) 26%, transparent) 50%, transparent 100%)',
+        }}
+      />
       {/* Visual background details */}
-      <div className="absolute top-1/2 left-0 w-96 h-96 rounded-full bg-cyan-900/5 blur-[120px] pointer-events-none -z-10" />
+      <div className="absolute top-1/2 left-0 w-96 h-96 rounded-full bg-cyan-900/5 blur-[120px] pointer-events-none z-0" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">

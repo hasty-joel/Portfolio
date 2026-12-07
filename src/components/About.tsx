@@ -46,11 +46,20 @@ export default function About() {
   const isInView = useInView(containerRef, { once: true, margin: "-100px" });
 
   return (
-    <section id="about" className="py-24 relative overflow-hidden bg-[#070b19]">
+    <section id="about" className="py-24 relative isolate overflow-hidden bg-[#070b19]">
+      {/* Layered Section Background Gradient */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none z-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 70% 50% at 15% 25%, color-mix(in srgb, var(--cyan-400) 13%, transparent), transparent 70%), radial-gradient(ellipse 60% 50% at 85% 75%, color-mix(in srgb, var(--sky-400) 10%, transparent), transparent 70%), linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--cyan-950) 28%, transparent) 50%, transparent 100%)',
+        }}
+      />
       {/* Radial blurred ambient blobs */}
-      <div className="absolute top-1/2 left-0 w-96 h-96 rounded-full bg-cyan-900/5 blur-[120px] pointer-events-none -z-10" />
+      <div className="absolute top-1/2 left-0 w-96 h-96 rounded-full bg-cyan-900/5 blur-[120px] pointer-events-none z-0" />
       
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="mb-16">
           <motion.div

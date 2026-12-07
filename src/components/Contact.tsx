@@ -54,11 +54,20 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-24 bg-[#070b19] relative overflow-hidden">
+    <section id="contact" className="py-24 bg-[#070b19] relative isolate overflow-hidden">
+      {/* Layered Section Background Gradient */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none z-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 80% 60% at 50% 100%, color-mix(in srgb, var(--cyan-400) 15%, transparent), transparent 70%), radial-gradient(ellipse 55% 45% at 85% 20%, color-mix(in srgb, var(--sky-400) 10%, transparent), transparent 70%), linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--cyan-950) 30%, transparent) 100%)',
+        }}
+      />
       {/* Background visual detail */}
-      <div className="absolute top-1/4 right-0 w-[30rem] h-[30rem] rounded-full bg-sky-900/5 blur-[120px] pointer-events-none -z-10" />
+      <div className="absolute top-1/4 right-0 w-[30rem] h-[30rem] rounded-full bg-sky-900/5 blur-[120px] pointer-events-none z-0" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
         <div className="mb-16">
