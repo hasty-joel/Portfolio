@@ -1,5 +1,6 @@
 import { Project, Experience, Certificate, Testimonial, SkillCategory } from './types';
 import dwayzfxPreview from './assets/images/dwayzfx_preview.jpg';
+import ntindaHospitalPreview from './assets/images/ntinda_hospital_preview.png';
 
 export const HERO_DATA = {
   name: "ATAMBA JOEL",
@@ -50,6 +51,21 @@ export const PROJECTS_DATA: Project[] = [
       "Editorial deep-navy and gold visual system with Playfair Display & Plus Jakarta Sans",
       "Schema.org EducationalOrganization & Course structured data for Google rich results",
       "Supabase-backed workflows with seamless WhatsApp student onboarding and responsive layout"
+    ]
+  },
+  {
+    id: "ntinda-hospital-limited",
+    name: "Ntinda Hospital Limited",
+    description: "Patient-first healthcare website for a Kampala medical center featuring maternity, child health, specialist services, and appointment booking.",
+    longDescription: "Modern responsive website built for Ntinda Hospital Limited on Ntinda Kigowa Road, Kampala. Presents core hospital departments including maternity, pediatrics, outpatient, inpatient, and specialist care, alongside clinician profiles, a hospital guide, and an accessible appointment request workflow.",
+    image: ntindaHospitalPreview,
+    tags: ["HTML", "CSS", "JavaScript", "UI/UX Design", "Responsive Design", "SEO Schema"],
+    liveUrl: "https://ntindahospitallimited.sitey.my/",
+    highlights: [
+      "Clean healthcare editorial typography pairing Fraunces with Plus Jakarta Sans",
+      "Clear department directory covering maternity, child health, surgery, and diagnostics",
+      "Clinician directory and interactive appointment request modal for patients",
+      "Local Hospital Schema.org structured data, skip-link accessibility, and mobile navigation"
     ]
   },
   {

@@ -72,9 +72,10 @@ Key facts about Atamba Joel:
 - Past Leadership: Former President of STAHIZA ICT Club (2024 - 2025), where he previously led student developers, built the club community portal, and organized coding & design workshops.
 - Selected Projects:
   1. DWAYZ Forex Academy (dwayzfx.com): Structured Forex trading education platform in Uganda.
-  2. Aura UI Design System: Comprehensive Figma design system with WCAG AAA accessibility tokens.
-  3. STAHIZA ICT Club Hub: A community platform for developer innovation and collaboration.
-  4. Laceon AK Stitches: Custom tailoring boutique and fit booking platform.
+  2. Ntinda Hospital Limited (ntindahospitallimited.sitey.my): Patient-first healthcare website for maternity, child health, outpatient/inpatient care, and appointment booking in Kampala.
+  3. Aura UI Design System: Comprehensive Figma design system with WCAG AAA accessibility tokens.
+  4. STAHIZA ICT Club Hub: A community platform for developer innovation and collaboration.
+  5. Laceon AK Stitches: Custom tailoring boutique and fit booking platform.
 - Certifications: Harvard CS50, freeCodeCamp Responsive Web Design, Google AI Essentials, Code with Mosh.
 - Core Skills: UI/UX Design, Figma, TypeScript, Next.js, React, Node.js, Express, PostgreSQL, Supabase, Tailwind CSS, Computer Networking, Git, GitHub.
 
