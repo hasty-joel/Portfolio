@@ -79,7 +79,7 @@ export default function Hero() {
   };
 
   const handleConfirmDownload = () => {
-    if (password.trim() === '31415') {
+    if (password.trim() === '3141') {
       handleDownloadCV();
       setShowConfirmModal(false);
       setPassword('');
@@ -190,11 +190,11 @@ export default function Hero() {
               variants={itemVariants}
               className="flex flex-wrap items-center justify-center lg:justify-start gap-x-2.5 gap-y-1 text-xs sm:text-sm font-mono text-zinc-400 tracking-wide mb-5"
             >
-              <span className="text-cyan-400 font-medium">Software Engineer</span>
+              <span className="text-cyan-400 font-medium">UI/UX Developer</span>
               <span aria-hidden="true" className="text-zinc-600">·</span>
-              <span className="text-zinc-300">UI/UX Designer</span>
+              <span className="text-zinc-300">Software Engineer</span>
               <span aria-hidden="true" className="text-zinc-600">·</span>
-              <span className="text-zinc-300">Creative Developer</span>
+              <span className="text-zinc-300">Networking</span>
             </motion.div>
 
             {/* Monumental Single-Line Horizontal Name Typography */}
@@ -347,7 +347,7 @@ export default function Hero() {
               <div className="absolute inset-0 z-10 overflow-hidden">
                 <img
                   src="/assets/aistudio/Futuristic_Developer_Portfolio_Portrait_de86ced4.webp"
-                  alt="Atamba Joel - Software Engineer & UI/UX Designer studio portrait"
+                  alt="Atamba Joel - UI/UX Developer & Software Engineer studio portrait"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover object-[50%_10%] scale-[1.24] transition-transform duration-700 ease-out group-hover:scale-[1.28] contrast-[1.04]"
                 />
@@ -481,8 +481,8 @@ export default function Hero() {
             <span className="text-sm sm:text-base font-bold text-white font-sans mt-0.5 block tabular-nums">12+ Production Apps</span>
           </div>
           <div className="p-4 rounded-2xl bg-slate-900/40 border border-white/10 hover:border-cyan-400/30 transition-all duration-300 backdrop-blur-sm group">
-            <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 block group-hover:text-amber-400 transition-colors">Club Leadership</span>
-            <span className="text-sm sm:text-base font-bold text-white font-sans mt-0.5 block">STAHIZA President</span>
+            <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 block group-hover:text-amber-400 transition-colors">Primary Role</span>
+            <span className="text-sm sm:text-base font-bold text-white font-sans mt-0.5 block">UI/UX Developer</span>
           </div>
           <div className="p-4 rounded-2xl bg-slate-900/40 border border-white/10 hover:border-cyan-400/30 transition-all duration-300 backdrop-blur-sm group">
             <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 block group-hover:text-emerald-400 transition-colors">Location</span>
@@ -546,7 +546,7 @@ export default function Hero() {
                   <input
                     type="password"
                     maxLength={10}
-                    placeholder="•••••"
+                    placeholder="••••"
                     value={password}
                     onChange={(e) => {
                       setPassword(e.target.value);

@@ -146,7 +146,7 @@ async function fetchDirectFromGitHub(userToFetch: string): Promise<GitHubStats> 
     bio:
       userData?.bio ||
       (isJoel
-        ? 'Software Engineer & UI/UX Designer | President of STAHIZA ICT Club'
+        ? 'UI/UX Developer & Software Engineer | Computer Networking'
         : 'GitHub Developer Profile'),
     publicRepos,
     followers: userData?.followers ?? 0,

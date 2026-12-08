@@ -16,7 +16,7 @@ export default function AIAssistant() {
     {
       id: 'init',
       role: 'model',
-      text: "Hi there! I am Atamba Joel's AI Digital Twin, powered by Gemini 3.5 Flash. Ask me anything about Atamba Joel's background, leadership at STAHIZA ICT Club, certifications, or custom full-stack projects!",
+      text: "Hi there! I am Atamba Joel's AI Digital Twin, powered by Gemini 3.5 Flash. Ask me anything about Atamba Joel's UI/UX development, networking expertise, certifications, or full-stack projects!",
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     }
   ]);

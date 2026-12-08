@@ -56,7 +56,7 @@ export default function Footer() {
               <Mail className="w-4 h-4" />
             </a>
             <a 
-              href="https://github.com/joel-atamba" 
+              href="https://github.com/hasty-joel" 
               target="_blank" 
               rel="noreferrer" 
               className="p-2.5 rounded-xl border border-white/10 hover:border-cyan-400/40 text-zinc-400 hover:text-cyan-400 bg-slate-900/60 hover:bg-slate-900/90 transition-all cursor-pointer shadow-sm"

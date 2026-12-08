@@ -1,6 +1,6 @@
 import { useRef, useEffect, useState } from 'react';
 import { motion, useInView } from 'motion/react';
-import { Award, GraduationCap, MapPin, Camera, Users, Palette, Code } from 'lucide-react';
+import { Award, MapPin, Camera, Users, Palette, Code, Network } from 'lucide-react';
 import { ABOUT_DATA } from '../data';
 import ScrollReveal from './ScrollReveal';
 import joelDesigning from '../assets/images/joel_designing_1783859912965.jpg';
@@ -107,7 +107,7 @@ export default function About() {
                 <div className="flex items-center justify-between text-[10px] font-mono text-zinc-500 relative z-10">
                   <div className="flex items-center gap-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
-                    <span>STAHIZA PRESIDENT</span>
+                    <span>UI/UX DEVELOPER</span>
                   </div>
                   <span>UGANDA</span>
                 </div>
@@ -115,9 +115,9 @@ export default function About() {
                 {/* Styled Center Portrait visual with real photo */}
                 <div className="w-36 h-36 rounded-2xl overflow-hidden border-2 border-cyan-400/40 mx-auto relative shadow-[0_0_35px_rgba(6,182,212,0.3)] group-hover:scale-105 group-hover:border-cyan-300 transition-all duration-500">
                   <img
-                    src={joelCoding}
-                    alt="Atamba Joel coding"
-                    className="w-full h-full object-cover object-center brightness-95 group-hover:brightness-105 transition-all duration-500"
+                    src="/assets/aistudio/Futuristic_Developer_Portfolio_Portrait_de86ced4.webp"
+                    alt="Atamba Joel"
+                    className="w-full h-full object-cover object-[50%_12%] scale-[1.7] origin-[50%_16%] brightness-95 group-hover:brightness-105 transition-all duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a]/70 via-transparent to-transparent pointer-events-none" />
                   <div className="absolute bottom-1.5 left-2 right-2 flex items-center justify-between text-[9px] font-mono text-cyan-300 bg-black/60 backdrop-blur-xs px-2 py-0.5 rounded">
@@ -140,8 +140,8 @@ export default function About() {
                   </div>
                   
                   <div className="flex items-center gap-2">
-                    <GraduationCap className="w-3.5 h-3.5 text-amber-400" />
-                    <span className="text-xs text-zinc-300 font-medium">STAHIZA ICT President</span>
+                    <Network className="w-3.5 h-3.5 text-amber-400" />
+                    <span className="text-xs text-zinc-300 font-medium">UI/UX &amp; Networking</span>
                   </div>
                 </div>
               </div>
@@ -164,15 +164,15 @@ export default function About() {
               <div className="flex flex-wrap gap-2.5">
                 <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl border border-white/10 bg-white/[0.03] text-zinc-300 text-xs font-medium hover:border-amber-500/30 transition-colors">
                   <Award className="w-3.5 h-3.5 text-amber-400" />
-                  <span>STAHIZA President</span>
+                  <span>UI/UX Developer</span>
                 </div>
                 <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl border border-white/10 bg-white/[0.03] text-zinc-300 text-xs font-medium hover:border-cyan-500/30 transition-colors">
                   <Code className="w-3.5 h-3.5 text-cyan-400" />
-                  <span>UI/UX & Frontend</span>
+                  <span>Frontend Engineering</span>
                 </div>
                 <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl border border-white/10 bg-white/[0.03] text-zinc-300 text-xs font-medium hover:border-emerald-500/30 transition-colors">
-                  <Users className="w-3.5 h-3.5 text-emerald-400" />
-                  <span>Community Builder</span>
+                  <Network className="w-3.5 h-3.5 text-emerald-400" />
+                  <span>Computer Networking</span>
                 </div>
               </div>
             </motion.div>
@@ -226,7 +226,7 @@ export default function About() {
               transition={{ delay: 0.2 }}
               className="text-zinc-400 text-sm max-w-md mt-2 font-normal leading-relaxed"
             >
-              Behind the scenes—wireframing, code builds, and ICT Club leadership.
+              Behind the scenes—wireframing, code builds, networking setups, and studio craft.
             </motion.p>
           </div>
 
@@ -263,7 +263,7 @@ export default function About() {
               </div>
             </div>
 
-            {/* 2. The STAHIZA Club President */}
+            {/* 2. Community Tech Mentorship */}
             <div
               className="col-span-1 md:col-span-1 lg:col-span-5 group relative rounded-2xl overflow-hidden border border-white/10 bg-slate-900/60 backdrop-blur-sm h-[280px] sm:h-[340px] md:h-[380px] cursor-pointer shadow-xl shadow-black/30 hover:border-cyan-400/40 transition-all duration-300"
               id="collage-president-card"
@@ -278,7 +278,7 @@ export default function About() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/30 to-transparent flex flex-col justify-end p-4 sm:p-6">
                 <div className="flex items-center gap-2 mb-1.5 sm:mb-2">
                   <span className="px-2 py-0.5 rounded-full bg-red-500/10 border border-red-500/20 text-red-400 text-[10px] font-mono">
-                    Leadership
+                    Community
                   </span>
                   <span className="px-2 py-0.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-[10px] font-mono">
                     Mentorship
@@ -286,10 +286,10 @@ export default function About() {
                 </div>
                 <h4 className="text-base sm:text-lg lg:text-xl font-bold text-white tracking-tight flex items-center gap-2">
                   <Users className="w-4 h-4 text-cyan-400" />
-                  ICT Club Empowerment
+                  Tech Workshops &amp; Collaboration
                 </h4>
                 <p className="text-zinc-400 text-[11px] sm:text-xs lg:text-sm mt-1 leading-relaxed">
-                  Leading coding bootcamps, hosting custom design workshops, and guiding community developers through web layout wireframing in Kampala.
+                  Facilitating coding bootcamps, UI/UX design sessions, and collaborative developer workshops in Kampala.
                 </p>
               </div>
             </div>

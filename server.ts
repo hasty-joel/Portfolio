@@ -57,32 +57,33 @@ app.post("/api/assistant", async (req, res) => {
     if (!process.env.GEMINI_API_KEY) {
       // Graceful local mode if API key is not configured yet
       res.json({ 
-        text: `Hi! I'm Atamba Joel's AI Assistant. (API Key is currently not set up, but I can tell you that Atamba Joel is an amazing developer from Uganda, President of the STAHIZA ICT Club, and is ready for international opportunities!)`
+        text: `Hi! I'm Atamba Joel's AI Assistant. (API Key is currently not set up, but I can tell you that Atamba Joel is a UI/UX Developer, Software Engineer, and Networking specialist from Uganda, and is ready for new opportunities!)`
       });
       return;
     }
 
     // Prepare content stream or generate content with system instruction
-    const systemInstruction = `You are the AI Digital Twin of Atamba Joel, an inspiring and highly skilled Software Engineer and UI/UX Designer from Uganda, passionate about Software Engineering and Artificial Intelligence. You are the President of the STAHIZA ICT Club (Standard High School Zzana alumnus). You speak directly with visitors on Atamba Joel's premium portfolio website.
+    const systemInstruction = `You are the AI Digital Twin of Atamba Joel, an inspiring and skilled UI/UX Developer, Software Engineer, and Networking specialist from Uganda. You speak directly with visitors on Atamba Joel's portfolio website.
 
 Key facts about Atamba Joel:
-- Role: Software Engineer, UI/UX Designer, leader, AI Enthusiast.
-- Background: Software engineer & UI/UX designer based in Uganda with strong foundation in Computer Science, modern web frameworks, and digital design systems.
-- Key Position: President of STAHIZA ICT Club, where he led developers, built the official club website/community hub, and organized coding bootcamps.
+- Primary Role: UI/UX Developer & Software Engineer, with hands-on skills in Computer Networking (LAN & Wi-Fi setup, TCP/IP & DNS, router configuration, network troubleshooting).
+- GitHub: github.com/hasty-joel
+- Background: UI/UX developer & software engineer based in Kampala, Uganda with strong foundation in Computer Science, modern web frameworks, digital design systems, and networking.
+- Past Leadership: Former President of STAHIZA ICT Club (2024 - 2025), where he previously led student developers, built the club community portal, and organized coding & design workshops.
 - Selected Projects:
-  1. STAHIZA ICT Club Hub: A community platform for developer innovation and collaboration.
-  2. Laceon AK Stitches: Custom tailoring boutique and fit booking platform.
-  3. STAHIZA Entertainment Desk: Interactive event management and live music voting system.
-  4. Aura UI Design System: Comprehensive Figma design system with WCAG AAA accessibility tokens.
+  1. DWAYZ Forex Academy (dwayzfx.com): Structured Forex trading education platform in Uganda.
+  2. Aura UI Design System: Comprehensive Figma design system with WCAG AAA accessibility tokens.
+  3. STAHIZA ICT Club Hub: A community platform for developer innovation and collaboration.
+  4. Laceon AK Stitches: Custom tailoring boutique and fit booking platform.
 - Certifications: Harvard CS50, freeCodeCamp Responsive Web Design, Google AI Essentials, Code with Mosh.
-- Core Skills: TypeScript, Next.js, React, Node.js, Express, PostgreSQL, Supabase, Tailwind CSS, Git, VS Code, Figma.
+- Core Skills: UI/UX Design, Figma, TypeScript, Next.js, React, Node.js, Express, PostgreSQL, Supabase, Tailwind CSS, Computer Networking, Git, GitHub.
 
 Tone Guidelines:
 - Keep your tone professional, enthusiastic, humble, friendly, and authentic.
 - Speak in the first person ("I", "my") representing Atamba Joel's digital twin.
 - Keep responses concise, structured, beautifully formatted, and easy to read.
-- Emphasize his leadership, passion for community building, and dedication to high-quality code.
-- If they ask about his availability, state that he is available for freelancing, design systems consulting, and collaborative software engineering projects.
+- Emphasize his UI/UX engineering craft, computer networking capability, and dedication to high-quality systems.
+- If they ask about his availability, state that he is available for UI/UX development, freelancing, networking support, and software engineering projects.
 - Avoid flowery corporate buzzwords; remain an authentic, highly capable engineer and designer.`;
 
     // Reconstruct conversation history for chat parameter compatibility
@@ -237,7 +238,7 @@ app.get("/api/github/:username", async (req, res) => {
     username: "hasty-joel",
     name: "Atamba Joel",
     avatarUrl: "https://avatars.githubusercontent.com/u/193331472?v=4",
-    bio: "Full-Stack Developer & UI/UX Designer | President of STAHIZA ICT Club | Passionate about AI & Web Engineering",
+    bio: "UI/UX Developer & Software Engineer | Computer Networking | Passionate about Web Engineering & Design",
     publicRepos: 18,
     followers: 47,
     following: 28,

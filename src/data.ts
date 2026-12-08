@@ -3,15 +3,15 @@ import dwayzfxPreview from './assets/images/dwayzfx_preview.jpg';
 
 export const HERO_DATA = {
   name: "ATAMBA JOEL",
-  headline: "Creative Developer & Software Engineer",
-  intro: "Crafting immersive digital experiences, fluid motion interactions, and high-performance web systems from Kampala, Uganda.",
+  headline: "UI/UX Developer & Software Engineer",
+  intro: "Crafting immersive digital experiences, fluid UI/UX interfaces, resilient network architectures, and high-performance web systems from Kampala, Uganda.",
 };
 
 export const ABOUT_DATA = {
-  bio: "Software engineer and UI/UX designer from Uganda. I bridge digital design and frontend engineering to build elegant, high-performance web applications.",
+  bio: "UI/UX developer and software engineer from Uganda with practical expertise in computer networking. I bridge visual design, frontend engineering, and reliable network infrastructure to build elegant, high-performance applications.",
   stats: [
     { label: "Projects", value: 12, suffix: "+" },
-    { label: "Technologies", value: 18, suffix: "" },
+    { label: "Technologies", value: 20, suffix: "" },
     { label: "GitHub Commits", value: 850, suffix: "+" },
     { label: "Years Experience", value: 4, suffix: "" }
   ]
@@ -31,8 +31,8 @@ export const SKILLS_DATA: SkillCategory[] = [
     skills: ["Node.js", "Express", "PostgreSQL", "Supabase", "REST APIs"]
   },
   {
-    title: "Tools & Deployment",
-    skills: ["Git", "GitHub", "VS Code", "Vercel", "Netlify"]
+    title: "Networking & Tools",
+    skills: ["Computer Networking", "LAN & Wi-Fi Setup", "TCP/IP & DNS", "Network Troubleshooting", "Router Configuration", "Git", "GitHub", "Vercel"]
   }
 ];
 
@@ -60,7 +60,7 @@ export const PROJECTS_DATA: Project[] = [
     image: "https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?auto=format&fit=crop&w=800&q=80",
     tags: ["Figma", "UI/UX Design", "Design Systems", "Wireframing", "Prototypes"],
     liveUrl: "https://figma.com/@aura-design-system-mock",
-    githubUrl: "https://github.com/joel-atamba/aura-ui-system",
+    githubUrl: "https://github.com/hasty-joel/aura-ui-system",
     highlights: [
       "150+ auto-layout components with interactive state variants",
       "WCAG AAA accessible color tokens for dark and light modes",
@@ -76,7 +76,7 @@ export const PROJECTS_DATA: Project[] = [
     image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80",
     tags: ["React", "TypeScript", "Tailwind CSS", "UI/UX Design", "Express"],
     liveUrl: "https://ict-club-hub-stahiza.vercel.app/",
-    githubUrl: "https://github.com/joel-atamba/stahiza-ict-club-hub",
+    githubUrl: "https://github.com/hasty-joel/stahiza-ict-club-hub",
     highlights: [
       "Real-time resource sharing boards for club members",
       "Interactive coding challenge platform with quick feedback",
@@ -92,7 +92,7 @@ export const PROJECTS_DATA: Project[] = [
     image: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=800&q=80",
     tags: ["React", "TypeScript", "Tailwind CSS", "Interaction Design", "Node.js"],
     liveUrl: "https://ict-club-hub-stahiza.vercel.app/",
-    githubUrl: "https://github.com/joel-atamba/stahiza-ent-desk",
+    githubUrl: "https://github.com/hasty-joel/stahiza-ent-desk",
     highlights: [
       "Live crowd song voting and request queue system",
       "Tactile soundboard dashboard layout with intuitive controls",
@@ -108,7 +108,7 @@ export const PROJECTS_DATA: Project[] = [
     image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80",
     tags: ["React", "TypeScript", "Tailwind CSS", "Information Architecture", "Supabase"],
     liveUrl: "https://stahiza-hub.vercel.app",
-    githubUrl: "https://github.com/joel-atamba/stahiza-hub",
+    githubUrl: "https://github.com/hasty-joel/stahiza-hub",
     highlights: [
       "Unified educational repository with search filters",
       "Streamlined library index tracking to reduce wait times",
@@ -124,7 +124,7 @@ export const PROJECTS_DATA: Project[] = [
     image: "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80",
     tags: ["React", "Tailwind CSS", "Figma", "Visual Design", "EmailJS"],
     liveUrl: "https://laceon-ak-stiches.vercel.app/",
-    githubUrl: "https://github.com/joel-atamba/laceon-ak-stitches",
+    githubUrl: "https://github.com/hasty-joel/laceon-ak-stitches",
     highlights: [
       "Fashion-inspired typography and minimal layout",
       "Multi-step form capturing client fit measurements",
@@ -140,7 +140,7 @@ export const PROJECTS_DATA: Project[] = [
     image: "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=800&q=80",
     tags: ["React", "Mobile UX", "Tailwind CSS", "IndexedDB", "Lucide Icons"],
     liveUrl: "https://status-saver-app.vercel.app",
-    githubUrl: "https://github.com/joel-atamba/status-saver",
+    githubUrl: "https://github.com/hasty-joel/status-saver",
     highlights: [
       "Mobile-first gesture layouts for handheld screens",
       "Instant HTML5 video player for fast streaming",
@@ -156,7 +156,7 @@ export const PROJECTS_DATA: Project[] = [
     image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80",
     tags: ["React", "TypeScript", "UX Design", "Gemini API", "Tailwind CSS"],
     liveUrl: "https://ai-study-assistant.vercel.app",
-    githubUrl: "https://github.com/joel-atamba/ai-study-assistant",
+    githubUrl: "https://github.com/hasty-joel/ai-study-assistant",
     highlights: [
       "Calm, stress-free interface layout with readable type",
       "Dynamic quiz generator with answer explanations",
@@ -168,14 +168,26 @@ export const PROJECTS_DATA: Project[] = [
 
 export const EXPERIENCE_DATA: Experience[] = [
   {
-    id: "stahiza-president",
-    role: "President & Lead UI/UX Designer",
+    id: "uiux-developer",
+    role: "UI/UX Developer & Network Specialist",
+    company: "Independent & Studio Projects",
+    period: "Present",
+    description: [
+      "Designing and engineering responsive user interfaces, interactive motion systems, and component architectures for web products.",
+      "Configuring, troubleshooting, and maintaining local area networks (LAN), Wi-Fi topologies, and reliable IP routing setups.",
+      "Translating Figma design systems directly into production TypeScript, React, and Tailwind CSS codebases."
+    ],
+    skills: ["UI/UX Development", "React", "TypeScript", "Computer Networking", "Figma"]
+  },
+  {
+    id: "stahiza-ict",
+    role: "Former ICT Club President & Lead Designer",
     company: "STAHIZA ICT Club",
-    period: "2024 - Present",
+    period: "2024 - 2025",
     description: [
       "Led developers and designers, establishing a unified Figma workspace for club projects.",
       "Architected the visual design system and frontend layout of the club community portal.",
-      "Conducted weekly workshops on Figma wireframing, UX patterns, and modern Tailwind CSS."
+      "Conducted weekly workshops on Figma wireframing, networking basics, and modern Tailwind CSS."
     ],
     skills: ["Figma", "UI/UX Design", "Leadership", "React", "Tailwind CSS"]
   }
@@ -223,7 +235,7 @@ export const TESTIMONIALS_DATA: Testimonial[] = [
     role: "Patron / ICT Department",
     company: "Standard High School Zzana (STAHIZA)",
     avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80",
-    content: "Joel has been an exceptional leader as ICT Club President. His ability to guide other developers, build the club portal, and deliver advanced code is inspiring. He is a natural-born software engineer."
+    content: "Joel was an exceptional leader during his time leading the ICT Club. His ability to guide other developers, build the club portal, and deliver clean code is inspiring. He is a natural-born software engineer."
   },
   {
     id: "t2",

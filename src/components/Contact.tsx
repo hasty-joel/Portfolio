@@ -129,7 +129,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest block">GitHub Repository</span>
-                  <span className="text-xs sm:text-sm font-semibold text-zinc-200 group-hover:text-cyan-400 transition-colors">github.com/joel-atamba</span>
+                  <span className="text-xs sm:text-sm font-semibold text-zinc-200 group-hover:text-cyan-400 transition-colors">github.com/hasty-joel</span>
                 </div>
               </a>
 

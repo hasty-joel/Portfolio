@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { motion } from 'motion/react';
-import { Layers, Terminal, Palette, Settings } from 'lucide-react';
+import { Layers, Terminal, Palette, Settings, Network } from 'lucide-react';
 import { SKILLS_DATA } from '../data';
 import ScrollReveal from './ScrollReveal';
 
@@ -69,16 +69,20 @@ function DraggableSkillChip({ name, theme }: { name: string; theme: SkillTheme; 
 
 export default function Skills() {
   const getCategoryIcon = (title: string) => {
-    switch (title.toLowerCase()) {
-      case 'ui/ux design':
-        return <Palette className="w-5 h-5 text-amber-400" />;
-      case 'frontend':
-        return <Layers className="w-5 h-5 text-cyan-400" />;
-      case 'backend':
-        return <Terminal className="w-5 h-5 text-sky-400" />;
-      default:
-        return <Settings className="w-5 h-5 text-emerald-400" />;
+    const lower = title.toLowerCase();
+    if (lower === 'ui/ux design') {
+      return <Palette className="w-5 h-5 text-amber-400" />;
     }
+    if (lower === 'frontend') {
+      return <Layers className="w-5 h-5 text-cyan-400" />;
+    }
+    if (lower === 'backend') {
+      return <Terminal className="w-5 h-5 text-sky-400" />;
+    }
+    if (lower.includes('networking')) {
+      return <Network className="w-5 h-5 text-emerald-400" />;
+    }
+    return <Settings className="w-5 h-5 text-emerald-400" />;
   };
 
   return (
