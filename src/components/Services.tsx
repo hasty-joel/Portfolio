@@ -23,11 +23,11 @@ const SERVICE_OFFERINGS = [
     id: 'ui-ux',
     title: 'UI/UX & Brand Websites',
     summary:
-      'High-craft landing pages, interactive portfolios, and Figma-to-React interfaces engineered to earn trust and convert visitors across desktop and mobile.',
+      'Clean landing pages, portfolios, and Figma-to-React interfaces built to look sharp and work smoothly on every screen.',
     deliverables: [
-      'Figma Design Systems & Prototypes',
-      'Fluid Motion & Micro-Interactions',
-      'Fast, SEO-Ready Production Frontends',
+      'Figma mockups & reusable components',
+      'Smooth motion without sluggishness',
+      'Fast, mobile-ready frontends',
     ],
     ctaLabel: 'Book UI/UX Project',
     icon: Palette,
@@ -41,13 +41,13 @@ const SERVICE_OFFERINGS = [
   },
   {
     id: 'fullstack',
-    title: 'Full-Stack Web Applications',
+    title: 'Full-Stack Web Apps',
     summary:
-      'Complete React, TypeScript, and Node/Supabase web platforms built end-to-end—from data modeling and authentication to clean deployment.',
+      'Custom React, TypeScript, and Node/Supabase apps built from database setup and user accounts all the way to deployment.',
     deliverables: [
-      'Custom Client Portals & Dashboards',
-      'REST API & Database Integrations',
-      'Maintainable TypeScript Architecture',
+      'Client portals, booking flows & dashboards',
+      'API & database integrations',
+      'Clean, maintainable TypeScript code',
     ],
     ctaLabel: 'Book a Web App',
     icon: Layers,
@@ -63,11 +63,11 @@ const SERVICE_OFFERINGS = [
     id: 'networking',
     title: 'Computer Networking & IT Setup',
     summary:
-      'Dependable local network architecture, router configuration, and hands-on diagnostics to keep teams, offices, and studios reliably connected.',
+      'Practical local network setup, router configuration, and hands-on troubleshooting to keep offices, schools, and studios online.',
     deliverables: [
-      'LAN & Wi-Fi Topology Design & Setup',
-      'Router, TCP/IP & DNS Configuration',
-      'Connectivity Diagnostics & Support',
+      'LAN & Wi-Fi layout & setup',
+      'Router, TCP/IP & DNS configuration',
+      'Speed & connectivity troubleshooting',
     ],
     ctaLabel: 'Request Network Setup',
     icon: Network,
@@ -98,22 +98,22 @@ export default function Services() {
         {/* Section Header */}
         <div className="mb-14 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
+            <motion.span
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-500/25 bg-emerald-500/10 text-emerald-400 text-[10px] font-mono tracking-widest uppercase mb-3"
+              className="text-xs font-mono text-emerald-400 tracking-wider inline-flex items-center gap-2 mb-2"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              <span>AVAILABLE FOR HIRE</span>
-            </motion.div>
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+              <span>04 — Services &amp; Hiring</span>
+            </motion.span>
 
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
-              className="text-3xl sm:text-5xl font-bold tracking-tight text-white font-sans uppercase"
+              className="text-3xl sm:text-5xl font-bold tracking-tight text-white font-sans"
             >
               How I Can Help
             </motion.h2>
@@ -125,7 +125,7 @@ export default function Services() {
               transition={{ delay: 0.15 }}
               className="text-zinc-400 text-sm sm:text-base max-w-xl mt-2.5 font-normal leading-relaxed"
             >
-              Partner with me for freelance builds, contract sprints, or full-time engineering and UI/UX roles.
+              Available for freelance builds, contract work, or joining your team as a UI/UX developer.
             </motion.p>
           </div>
 

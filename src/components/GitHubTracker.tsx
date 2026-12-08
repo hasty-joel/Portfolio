@@ -306,21 +306,21 @@ export default function GitHubTracker() {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
           <div>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
+            <motion.span
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-cyan-500/15 bg-cyan-500/5 text-cyan-400 text-[10px] font-mono tracking-widest uppercase mb-3"
+              className="text-xs font-mono text-cyan-400 tracking-wider block mb-2"
             >
-              <span>GITHUB</span>
-            </motion.div>
+              08 — Open Source
+            </motion.span>
             
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
-              className="text-3xl sm:text-5xl font-bold tracking-tight text-white font-sans uppercase"
+              className="text-3xl sm:text-5xl font-bold tracking-tight text-white font-sans"
             >
               GitHub Activity
             </motion.h2>
@@ -358,7 +358,7 @@ export default function GitHubTracker() {
         {loading ? (
           <div className="h-96 flex flex-col items-center justify-center gap-3 rounded-2xl border border-white/5 bg-[#0f172a] relative overflow-hidden">
             <div className="w-10 h-10 border-2 border-t-cyan-500 border-r-transparent border-b-transparent border-l-transparent rounded-full animate-spin" />
-            <span className="text-xs font-mono text-zinc-500 uppercase tracking-widest">Compiling GitHub payload...</span>
+            <span className="text-xs font-mono text-zinc-500">Loading GitHub activity...</span>
           </div>
         ) : error ? (
           <div className="p-12 text-center rounded-2xl border border-red-500/10 bg-[#0f172a] max-w-lg mx-auto">
@@ -367,7 +367,7 @@ export default function GitHubTracker() {
               onClick={() => { setUsername('hasty-joel'); setSearchInput(''); }}
               className="px-4 py-2 rounded-xl border border-white/5 bg-white/2 text-xs font-bold text-zinc-300 hover:text-white transition-colors cursor-pointer"
             >
-              Reset to Atamba Joel
+              Back to @hasty-joel
             </button>
           </div>
         ) : stats ? (
@@ -555,25 +555,25 @@ export default function GitHubTracker() {
 
                 {/* General Aggregated Stats */}
                 <div className="rounded-2xl border border-white/10 bg-slate-900/60 backdrop-blur-sm p-6 sm:p-8 flex flex-col justify-between shadow-xl shadow-black/25">
-                  <h4 className="text-sm font-bold tracking-wider font-sans text-amber-400 uppercase mb-6">Analytical Ledger</h4>
+                  <h4 className="text-sm font-bold tracking-wider font-sans text-amber-400 uppercase mb-6">Overview</h4>
                   
                   <div className="space-y-4 flex-grow flex flex-col justify-center">
                     <div className="flex items-center justify-between text-xs py-2 border-b border-white/10">
-                      <span className="text-zinc-400 font-medium uppercase tracking-wide">Total Stars Earned</span>
+                      <span className="text-zinc-400 font-medium uppercase tracking-wide">Stars Earned</span>
                       <span className="text-white font-mono font-bold flex items-center gap-1">
                         <Star className="w-3.5 h-3.5 text-yellow-500 fill-yellow-500" />
                         {stats.stats.totalStars}
                       </span>
                     </div>
                     <div className="flex items-center justify-between text-xs py-2 border-b border-white/10">
-                      <span className="text-zinc-400 font-medium uppercase tracking-wide">Aggregate Commit Log</span>
+                      <span className="text-zinc-400 font-medium uppercase tracking-wide">Commits (12 mo)</span>
                       <span className="text-white font-mono font-bold flex items-center gap-1">
                         <GitCommit className="w-3.5 h-3.5 text-cyan-400" />
                         {stats.stats.totalCommits}
                       </span>
                     </div>
                     <div className="flex items-center justify-between text-xs py-2 border-b border-white/10">
-                      <span className="text-zinc-400 font-medium uppercase tracking-wide">Pull Requests Handled</span>
+                      <span className="text-zinc-400 font-medium uppercase tracking-wide">Pull Requests</span>
                       <span className="text-white font-mono font-bold flex items-center gap-1">
                         <GitPullRequest className="w-3.5 h-3.5 text-sky-400" />
                         {stats.stats.totalPRs}

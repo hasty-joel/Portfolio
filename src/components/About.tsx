@@ -61,24 +61,24 @@ export default function About() {
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="mb-16">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
+        <div className="mb-14">
+          <motion.span
+            initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-cyan-500/15 bg-cyan-500/5 text-cyan-400 text-[10px] font-mono tracking-widest uppercase mb-3"
+            className="text-xs font-mono text-cyan-400 tracking-wider block mb-2"
           >
-            <span>ABOUT</span>
-          </motion.div>
+            01 — About
+          </motion.span>
           
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-3xl sm:text-5xl font-bold tracking-tight text-white font-sans uppercase"
+            className="text-3xl sm:text-5xl font-bold tracking-tight text-white font-sans"
           >
-            Designer & Developer
+            Who I Am
           </motion.h2>
         </div>
 
@@ -114,12 +114,9 @@ export default function About() {
                 <div className="flex items-center justify-between text-[10px] font-mono text-stone-200 relative z-10">
                   <div className="flex items-center gap-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
-                    <span>UI/UX DEVELOPER</span>
+                    <span>Atamba Joel</span>
                   </div>
-                  <span className="flex items-center gap-1.5 text-emerald-400 font-semibold">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                    ACTIVE
-                  </span>
+                  <span className="text-emerald-400 font-medium">Available</span>
                 </div>
 
                 {/* Bottom bio card */}
@@ -194,23 +191,23 @@ export default function About() {
         {/* Visual Collage Section */}
         <div className="mt-20 pt-14 border-t border-white/5 relative">
           <div className="mb-8 text-center lg:text-left">
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
+            <motion.span
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-amber-500/15 bg-amber-500/5 text-amber-400 text-[10px] font-mono tracking-widest uppercase mb-3"
+              className="text-xs font-mono text-amber-400 tracking-wider inline-flex items-center gap-1.5 mb-2"
             >
               <Camera className="w-3.5 h-3.5" />
-              <span>IN THE STUDIO</span>
-            </motion.div>
+              <span>Day to day</span>
+            </motion.span>
             <motion.h3 
               initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
-              className="text-2xl sm:text-4xl font-bold tracking-tight text-white uppercase font-sans"
+              className="text-2xl sm:text-4xl font-bold tracking-tight text-white font-sans"
             >
-              Creative Process
+              How I Work
             </motion.h3>
             <motion.p 
               initial={{ opacity: 0, y: 15 }}
@@ -219,7 +216,7 @@ export default function About() {
               transition={{ delay: 0.2 }}
               className="text-zinc-400 text-sm max-w-md mt-2 font-normal leading-relaxed"
             >
-              Behind the scenes—wireframing, code builds, networking setups, and studio craft.
+              Sketching interfaces, writing TypeScript, mentoring peers, and setting up clean hardware &amp; networks.
             </motion.p>
           </div>
 
@@ -247,11 +244,11 @@ export default function About() {
                   </span>
                 </div>
                 <h4 className="text-base sm:text-lg lg:text-xl font-bold text-white tracking-tight flex items-center gap-2">
-                  <Palette className="w-4 h-4 text-amber-400 animate-pulse" />
-                  Visual Interface Crafting
+                  <Palette className="w-4 h-4 text-amber-400" />
+                  Interface &amp; Layout Design
                 </h4>
                 <p className="text-zinc-400 text-[11px] sm:text-xs lg:text-sm mt-1 max-w-md leading-relaxed">
-                  Wireframing, typography scales, accessibility token systems, and interactive design prototypes crafted to establish fluid user journeys.
+                  Starting with wireframes, clear typography, and clickable Figma prototypes before writing a line of code.
                 </p>
               </div>
             </div>
@@ -260,7 +257,7 @@ export default function About() {
             <div
               className="col-span-1 md:col-span-1 lg:col-span-5 group relative rounded-2xl overflow-hidden border border-white/10 bg-slate-900/60 backdrop-blur-sm h-[280px] sm:h-[340px] md:h-[380px] cursor-pointer shadow-xl shadow-black/30 hover:border-cyan-400/40 transition-all duration-300"
               id="collage-president-card"
-              data-cursor-label="LEAD"
+              data-cursor-label="TEAM"
             >
               <img
                 src={stahizaClub}
@@ -274,15 +271,15 @@ export default function About() {
                     Community
                   </span>
                   <span className="px-2 py-0.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-[10px] font-mono">
-                    Mentorship
+                    Workshops
                   </span>
                 </div>
                 <h4 className="text-base sm:text-lg lg:text-xl font-bold text-white tracking-tight flex items-center gap-2">
                   <Users className="w-4 h-4 text-cyan-400" />
-                  Tech Workshops &amp; Collaboration
+                  Teaching &amp; Collaboration
                 </h4>
                 <p className="text-zinc-400 text-[11px] sm:text-xs lg:text-sm mt-1 leading-relaxed">
-                  Facilitating coding bootcamps, UI/UX design sessions, and collaborative developer workshops in Kampala.
+                  Running coding sessions, UI reviews, and practical workshops with local student developers in Kampala.
                 </p>
               </div>
             </div>
@@ -310,10 +307,10 @@ export default function About() {
                 </div>
                 <h4 className="text-base sm:text-lg lg:text-xl font-bold text-white tracking-tight flex items-center gap-2">
                   <Code className="w-4 h-4 text-emerald-400" />
-                  Deep-Focus Architecture
+                  Production Builds
                 </h4>
                 <p className="text-zinc-400 text-[11px] sm:text-xs lg:text-sm mt-1 leading-relaxed">
-                  Implementing robust Node backends, custom responsive database integrations, and high-performance interactive interfaces.
+                  Shipping clean React frontends, Node APIs, and responsive database-backed apps that stay fast.
                 </p>
               </div>
             </div>
@@ -333,18 +330,18 @@ export default function About() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/30 to-transparent flex flex-col justify-end p-4 sm:p-6">
                 <div className="flex items-center gap-2 mb-1.5 sm:mb-2">
                   <span className="px-2 py-0.5 rounded-full bg-pink-500/10 border border-pink-500/20 text-pink-400 text-[10px] font-mono">
-                    Design Token Spec
+                    Design Systems
                   </span>
                   <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-mono">
-                    Aesthetics
+                    Accessibility
                   </span>
                 </div>
                 <h4 className="text-base sm:text-lg lg:text-xl font-bold text-white tracking-tight flex items-center gap-2">
                   <Palette className="w-4 h-4 text-pink-400" />
-                  Design-to-Code Alignment
+                  Design-to-Code Polish
                 </h4>
                 <p className="text-zinc-400 text-[11px] sm:text-xs lg:text-sm mt-1 max-w-md leading-relaxed">
-                  Form follows function. Merging creative layouts with engineering precision, adhering to accessible WCAG AAA guidelines, and elegant typographic scales.
+                  Sweating spacing, contrast, and responsive breakpoints so the live app matches the design down to the pixel.
                 </p>
               </div>
             </div>

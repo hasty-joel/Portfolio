@@ -4,10 +4,10 @@ import { MessageSquare, X, Send, User, BrainCircuit, ArrowUpRight } from 'lucide
 import { ChatMessage } from '../types';
 
 const quickPrompts = [
-  "What is STAHIZA ICT Club?",
-  "What are Atamba's core skills?",
-  "Is Atamba available for freelance?",
-  "Tell me about the AI Study Assistant"
+  "What services do you offer?",
+  "Tell me about your UI/UX & networking skills",
+  "Are you available for freelance or full-time?",
+  "Which projects are live right now?"
 ];
 
 export default function AIAssistant() {
@@ -16,7 +16,7 @@ export default function AIAssistant() {
     {
       id: 'init',
       role: 'model',
-      text: "Hi there! I am Atamba Joel's AI Digital Twin, powered by Gemini 3.5 Flash. Ask me anything about Atamba Joel's UI/UX development, networking expertise, certifications, or full-stack projects!",
+      text: "Hey! Have a question about my UI/UX work, web apps, networking experience, or availability? Ask away.",
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     }
   ]);
@@ -89,7 +89,7 @@ export default function AIAssistant() {
       const errorMsg: ChatMessage = {
         id: (Date.now() + 1).toString(),
         role: 'model',
-        text: "My neural relays are temporarily congested! However, feel free to reach Joel directly using the contact form below.",
+        text: "Looks like the connection dropped for a moment. Feel free to email me directly or use the contact form below.",
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       };
       setMessages((prev) => [...prev, errorMsg]);
@@ -119,8 +119,8 @@ export default function AIAssistant() {
                   className="absolute right-0 bottom-16 w-52 p-3 rounded-xl border border-cyan-500/15 bg-[#0f172a]/95 text-zinc-300 text-xs shadow-xl backdrop-blur-md pointer-events-none mb-2"
                 >
                   <div className="absolute -bottom-1.5 right-6 w-3 h-3 bg-[#0f172a] border-r border-b border-cyan-500/15 rotate-45" />
-                  <span className="font-semibold text-cyan-400 block mb-0.5">Chat with my AI Twin!</span>
-                  Ask questions about my experience and technical projects.
+                  <span className="font-semibold text-cyan-400 block mb-0.5">Quick Q&amp;A</span>
+                  Ask about projects, skills, or booking.
                 </motion.div>
               )}
             </AnimatePresence>
@@ -129,9 +129,9 @@ export default function AIAssistant() {
               onClick={() => { setIsOpen(true); setHasNewMessage(false); }}
               onMouseEnter={() => setIsHovered(true)}
               onMouseLeave={() => setIsHovered(false)}
-              data-cursor-label="AI TWIN"
+              data-cursor-label="CHAT"
               className="p-4 rounded-full bg-gradient-to-tr from-cyan-500 via-sky-500 to-amber-400 hover:scale-105 text-slate-950 shadow-xl shadow-cyan-500/30 cursor-pointer flex items-center justify-center relative group transition-all duration-300"
-              title="Chat with Atamba Joel's AI Twin"
+              title="Ask a question"
             >
               <MessageSquare className="w-5 h-5 group-hover:rotate-6 transition-transform stroke-[2.2]" />
               {hasNewMessage && (
@@ -159,13 +159,13 @@ export default function AIAssistant() {
             <div className="p-4 border-b border-white/5 flex items-center justify-between bg-white/2">
               <div className="flex items-center gap-2.5">
                 <div className="p-2 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center">
-                  <BrainCircuit className="w-4 h-4 text-cyan-400 animate-pulse" />
+                  <BrainCircuit className="w-4 h-4 text-cyan-400" />
                 </div>
                 <div>
-                  <h3 className="text-xs font-bold text-white tracking-wide font-sans">Atamba's AI Twin</h3>
+                  <h3 className="text-xs font-bold text-white tracking-wide font-sans">Joel&apos;s Assistant</h3>
                   <div className="flex items-center gap-1 mt-0.5 text-[9px] font-mono text-zinc-500">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                    <span>GEMINI 3.5 FLASH ONLINE</span>
+                    <span>Online</span>
                   </div>
                 </div>
               </div>
@@ -244,7 +244,7 @@ export default function AIAssistant() {
             >
               <input
                 type="text"
-                placeholder="Ask my twin a question..."
+                placeholder="Ask a question..."
                 value={inputText}
                 onChange={(e) => setInputText(e.target.value)}
                 disabled={generating}

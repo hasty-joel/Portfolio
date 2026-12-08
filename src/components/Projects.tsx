@@ -38,23 +38,23 @@ export default function Projects() {
         {/* Section Header */}
         <div className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
+            <motion.span
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-cyan-500/20 bg-cyan-500/10 text-cyan-400 text-[10px] font-mono tracking-widest uppercase mb-3"
+              className="text-xs font-mono text-cyan-400 tracking-wider block mb-2"
             >
-              <span>PORTFOLIO SHOWCASE</span>
-            </motion.div>
+              03 — Selected Work
+            </motion.span>
 
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
-              className="text-3xl sm:text-5xl font-bold tracking-tight text-white font-sans uppercase"
+              className="text-3xl sm:text-5xl font-bold tracking-tight text-white font-sans"
             >
-              Featured Work
+              Things I&apos;ve Built
             </motion.h2>
 
             <motion.p
@@ -64,7 +64,7 @@ export default function Projects() {
               transition={{ delay: 0.2 }}
               className="text-zinc-400 text-sm max-w-md mt-2 font-normal leading-relaxed"
             >
-              Production applications, design systems, and client platforms.
+              Client platforms, UI systems, and small web tools.
             </motion.p>
           </div>
 
@@ -120,8 +120,6 @@ export default function Projects() {
               key={project.id}
               className="group rounded-2xl border border-white/10 bg-slate-900/75 backdrop-blur-sm overflow-hidden flex flex-col h-full relative hover:border-cyan-400/40 transition-all duration-300 shadow-[0_24px_60px_-10px_rgba(0,0,0,0.85),0_0_30px_rgba(6,182,212,0.14)] hover:shadow-[0_32px_80px_-8px_rgba(0,0,0,0.92),0_0_45px_rgba(6,182,212,0.26)]"
             >
-              <div className="shimmer-effect" />
-
               {/* Project Preview Image */}
               <div className="relative aspect-video overflow-hidden bg-zinc-900 border-b border-white/10">
                 <img

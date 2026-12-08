@@ -93,24 +93,24 @@ export default function Skills() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="mb-16">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
+        <div className="mb-14">
+          <motion.span
+            initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-cyan-500/15 bg-cyan-500/5 text-cyan-400 text-[10px] font-mono tracking-widest uppercase mb-3"
+            className="text-xs font-mono text-cyan-400 tracking-wider block mb-2"
           >
-            <span>SKILLS</span>
-          </motion.div>
+            02 — Skills
+          </motion.span>
           
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-3xl sm:text-5xl font-bold tracking-tight text-white font-sans uppercase"
+            className="text-3xl sm:text-5xl font-bold tracking-tight text-white font-sans"
           >
-            Technical Stack
+            What I Work With
           </motion.h2>
           
           <motion.p
@@ -120,7 +120,7 @@ export default function Skills() {
             transition={{ delay: 0.2 }}
             className="text-zinc-400 text-sm max-w-md mt-2 font-normal leading-relaxed"
           >
-            Technologies and design tools I use daily to build products.
+            The design tools, frameworks, and networking fundamentals I rely on day to day.
           </motion.p>
         </div>
 
@@ -165,13 +165,13 @@ export default function Skills() {
           ))}
         </ScrollReveal>
 
-        {/* Tip Badge */}
+        {/* Subtle interactive note */}
         <motion.div 
           initial={{ opacity: 0 }}
-          whileInView={{ opacity: 0.4 }}
-          className="text-center mt-12 text-[10px] font-mono text-zinc-500 uppercase tracking-widest"
+          whileInView={{ opacity: 0.55 }}
+          className="text-center mt-10 text-[11px] font-mono text-zinc-500"
         >
-          Click and drag elements to experience layout physics
+          Tip: you can drag any badge around—they snap right back.
         </motion.div>
       </div>
     </section>

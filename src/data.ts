@@ -4,16 +4,16 @@ import dwayzfxPreview from './assets/images/dwayzfx_preview.jpg';
 export const HERO_DATA = {
   name: "ATAMBA JOEL",
   headline: "UI/UX Developer & Software Engineer",
-  intro: "Crafting immersive digital experiences, fluid UI/UX interfaces, resilient network architectures, and high-performance web systems from Kampala, Uganda.",
+  intro: "I design clean interfaces, build fast web apps, and set up dependable local networks from Kampala, Uganda.",
 };
 
 export const ABOUT_DATA = {
-  bio: "UI/UX developer and software engineer from Uganda with practical expertise in computer networking. I bridge visual design, frontend engineering, and reliable network infrastructure to build elegant, high-performance applications.",
+  bio: "I'm a UI/UX developer and software engineer based in Kampala, Uganda, with hands-on experience in computer networking. I enjoy taking ideas from rough Figma sketches to fast, usable web products—and helping teams keep their hardware and networks running smoothly.",
   stats: [
-    { label: "Projects", value: 12, suffix: "+" },
-    { label: "Technologies", value: 20, suffix: "" },
+    { label: "Projects Built", value: 12, suffix: "+" },
+    { label: "Core Tools", value: 20, suffix: "" },
     { label: "GitHub Commits", value: 850, suffix: "+" },
-    { label: "Years Experience", value: 4, suffix: "" }
+    { label: "Years Coding", value: 4, suffix: "" }
   ]
 };
 
@@ -170,12 +170,12 @@ export const EXPERIENCE_DATA: Experience[] = [
   {
     id: "uiux-developer",
     role: "UI/UX Developer & Network Specialist",
-    company: "Independent & Studio Projects",
+    company: "Freelance & Client Work",
     period: "Present",
     description: [
-      "Designing and engineering responsive user interfaces, interactive motion systems, and component architectures for web products.",
-      "Configuring, troubleshooting, and maintaining local area networks (LAN), Wi-Fi topologies, and reliable IP routing setups.",
-      "Translating Figma design systems directly into production TypeScript, React, and Tailwind CSS codebases."
+      "Design and build responsive websites, web portals, and custom interfaces from Figma mockups to live deployment.",
+      "Set up, configure, and troubleshoot local area networks (LAN), Wi-Fi coverage, routers, and DNS for small teams.",
+      "Work directly with clients to simplify messy flows into clear, fast TypeScript and React apps."
     ],
     skills: ["UI/UX Development", "React", "TypeScript", "Computer Networking", "Figma"]
   },
@@ -185,11 +185,11 @@ export const EXPERIENCE_DATA: Experience[] = [
     company: "STAHIZA ICT Club",
     period: "2024 - 2025",
     description: [
-      "Led developers and designers, establishing a unified Figma workspace for club projects.",
-      "Architected the visual design system and frontend layout of the club community portal.",
-      "Conducted weekly workshops on Figma wireframing, networking basics, and modern Tailwind CSS."
+      "Organized peer coding sessions and introduced a shared Figma workflow for student projects.",
+      "Designed and built the club's community web hub and event voting tools.",
+      "Helped fellow students learn UI layout, Tailwind CSS, and basic networking."
     ],
-    skills: ["Figma", "UI/UX Design", "Leadership", "React", "Tailwind CSS"]
+    skills: ["Figma", "UI/UX Design", "Mentorship", "React", "Tailwind CSS"]
   }
 ];
 
@@ -235,22 +235,76 @@ export const TESTIMONIALS_DATA: Testimonial[] = [
     role: "Patron / ICT Department",
     company: "Standard High School Zzana (STAHIZA)",
     avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80",
-    content: "Joel was an exceptional leader during his time leading the ICT Club. His ability to guide other developers, build the club portal, and deliver clean code is inspiring. He is a natural-born software engineer."
+    content: "Joel led our ICT Club with real consistency and patience. He guided younger students, shipped the club portal, and always found practical ways to solve tough problems."
   },
   {
     id: "t2",
     name: "Melissa Namazzi",
-    role: "Secretary",
+    role: "Former Secretary",
     company: "STAHIZA ICT Club",
     avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80",
-    content: "Working with Joel on the Club Hub project was a masterclass in clean design and prompt execution. His passion for AI and full-stack development is infectious, and he's always ready to help anyone debug code."
+    content: "Working with Joel on the Club Hub was straightforward and fun. He cares deeply about how things look and feel, and never minds sitting down to help someone debug."
   },
   {
     id: "t3",
     name: "Alex Kyobe",
-    role: "Tech Collaborator",
-    company: "STAHIZA Tech Devs",
+    role: "Developer & Collaborator",
+    company: "Kampala Tech Community",
     avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80",
-    content: "Joel's work on PMart and the AI Revision tools shows deep technical capability. He doesn't just build UI; he thinks about API latency, DB index scaling, and premium animations. His future is incredibly bright."
+    content: "Joel doesn't just make screens look good—he thinks through how people actually use them, how the backend connects, and how the whole setup stays fast."
   }
+];
+
+export interface FieldNote {
+  id: string;
+  category: string;
+  readTime: string;
+  title: string;
+  summary: string;
+  checklist: string[];
+}
+
+export const FIELD_NOTES_DATA: FieldNote[] = [
+  {
+    id: 'figma-to-react-motion',
+    category: 'UI/UX & Frontend',
+    readTime: '3 min read',
+    title: 'Figma-to-React Production Polish Checklist',
+    summary: 'A practical pre-ship workflow for turning static Figma frames into crisp, accessible, high-FPS React interfaces.',
+    checklist: [
+      'Audit text contrast ratios to pass WCAG AA (4.5:1) across both dark and light surfaces.',
+      'Use fluid clamp() typography so display headlines stay aligned across mobile and desktop.',
+      'Animate GPU-friendly transform and opacity properties only—never layout width/height.',
+      'Respect prefers-reduced-motion so motion-sensitive visitors get instant clean states.',
+      'Verify keyboard focus rings, button hit targets (>= 40px), and zero horizontal overflow.',
+    ],
+  },
+  {
+    id: 'office-lan-wifi-setup',
+    category: 'Computer Networking',
+    readTime: '4 min read',
+    title: 'Zero-Deadzone Office & Campus Wi-Fi Layout',
+    summary: 'Essential steps for structuring reliable local networks, separating guest traffic, and avoiding IP conflicts.',
+    checklist: [
+      'Reserve static DHCP leases for printers, servers, and access points outside the client pool.',
+      'Separate staff LAN and guest Wi-Fi onto distinct subnets/VLANs for clean security.',
+      'Stagger 2.4 GHz access points strictly on non-overlapping channels 1, 6, and 11.',
+      'Configure primary + secondary DNS resolvers and verify gateway latency under load.',
+      'Document port mappings, router credentials, and subnet ranges for quick troubleshooting.',
+    ],
+  },
+  {
+    id: 'launch-ready-web-audit',
+    category: 'Web Performance',
+    readTime: '3 min read',
+    title: 'Client Site Launch & Conversion Readiness Audit',
+    summary: 'Final checks before pushing any freelance or brand website live to ensure speed, trust, and conversions.',
+    checklist: [
+      'Confirm above-the-fold headline, availability signal, and primary CTA fit cleanly on first paint.',
+      'Compress hero/project images and verify fallback handling for all external assets.',
+      'Wire OpenGraph, canonical URL, favicon, and Schema.org JSON-LD for rich link previews.',
+      'Test contact forms, WhatsApp/mailto triggers, and mobile navigation drawers end-to-end.',
+      'Verify HTTPS redirects, clean 404 fallback, and live domain DNS propagation.',
+    ],
+  },
 ];

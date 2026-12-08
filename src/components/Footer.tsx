@@ -36,11 +36,11 @@ export default function Footer() {
             <img src={logo1Img} alt="Joel Atamba Logo" className="w-full h-full object-contain" />
           </div>
           <div className="text-left space-y-0.5">
-            <p className="text-zinc-400 text-xs font-mono uppercase tracking-wider font-semibold">
-              JOEL ATAMBA
+            <p className="text-zinc-300 text-xs font-sans tracking-wide font-semibold">
+              Atamba Joel
             </p>
-            <p className="text-zinc-600 text-[10px] font-mono tracking-wider">
-              © 2026 • All rights reserved
+            <p className="text-zinc-500 text-[11px] tracking-wide">
+              Kampala, Uganda · © 2026
             </p>
           </div>
         </div>

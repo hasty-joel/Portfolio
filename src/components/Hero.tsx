@@ -1,6 +1,6 @@
 import { useRef, useEffect, useState, type MouseEvent as ReactMouseEvent } from 'react';
 import { motion, AnimatePresence, useMotionValue, useSpring, useTransform, useReducedMotion } from 'motion/react';
-import { ArrowRight, Download, Send, X, Lock, Code2, MapPin } from 'lucide-react';
+import { ArrowRight, Download, Send, X, Lock, MapPin } from 'lucide-react';
 import Magnetic from './Magnetic';
 import { HERO_DATA } from '../data';
 import { downloadProfessionalCV } from '../utils/pdfGenerator';
@@ -186,16 +186,13 @@ export default function Hero() {
             animate="visible"
             className="lg:col-span-7 flex flex-col justify-center items-center lg:items-start text-center lg:text-left"
           >
-            {/* Live Availability Indicator & Clean Unboxed Role Metadata Kicker */}
+            {/* Clean Availability Line & Role Metadata */}
             <motion.div
               variants={itemVariants}
-              className="flex items-center justify-center lg:justify-start gap-2 text-[11px] font-mono text-emerald-400 tracking-wide mb-2.5"
+              className="flex items-center justify-center lg:justify-start gap-2 text-xs font-mono text-emerald-400 tracking-wide mb-2.5"
             >
-              <span className="relative flex h-2 w-2 shrink-0">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
-              </span>
-              <span>Available for Hire · Freelance, Contracts &amp; Full-Time</span>
+              <span className="inline-block h-2 w-2 rounded-full bg-emerald-400 shrink-0" />
+              <span>Open for freelance, contracts &amp; full-time roles</span>
             </motion.div>
 
             <motion.div 
@@ -239,7 +236,7 @@ export default function Hero() {
                 ))}
               </motion.h1>
 
-              {/* Hairline Accent Bar below Name (Inspired by Portrait Composition) */}
+              {/* Hairline Accent Bar below Name */}
               <motion.div
                 initial={{ scaleX: 0, opacity: 0 }}
                 animate={{ scaleX: 1, opacity: 1 }}
@@ -248,15 +245,15 @@ export default function Hero() {
               />
             </div>
 
-            {/* Recreated Motto & Animated Sub-Headline */}
+            {/* Direct Tagline */}
             <motion.div
               variants={itemVariants}
               className="mt-3 mb-4 space-y-1"
             >
               <p className="text-lg sm:text-2xl font-semibold tracking-tight text-zinc-100 font-sans text-balance">
-                Designing possibilities.{' '}
+                Thoughtful design.{' '}
                 <span className="bg-gradient-to-r from-emerald-400 via-cyan-300 to-sky-400 bg-clip-text text-transparent">
-                  Engineering experiences.
+                  Clean, reliable code.
                 </span>
               </p>
             </motion.div>
@@ -445,22 +442,7 @@ export default function Hero() {
                 </svg>
               </motion.div>
 
-              {/* Recreated Live Floating Code Card Overlay (Bottom-Left) */}
-              <motion.div
-                style={shouldReduceMotion ? undefined : { x: overlayShiftX, y: overlayShiftY }}
-                className="absolute bottom-5 left-5 z-20 rounded-xl border border-white/15 bg-black/60 backdrop-blur-md px-3.5 py-3 shadow-xl max-w-[140px]"
-              >
-                <div className="flex items-center gap-1.5 text-emerald-400 mb-1.5">
-                  <Code2 className="w-4 h-4 stroke-[2.2]" />
-                </div>
-                <div className="text-[11px] font-mono leading-snug text-stone-100 space-y-0.5">
-                  <div>Build</div>
-                  <div className="text-stone-400">Innovate</div>
-                  <div className="text-cyan-300">Inspire</div>
-                </div>
-              </motion.div>
-
-              {/* Recreated Location Signature (Bottom-Right) */}
+              {/* Clean Editorial Location Caption (Bottom-Right) */}
               <motion.div
                 style={shouldReduceMotion ? undefined : { x: overlayShiftX, y: overlayShiftY }}
                 className="absolute bottom-5 right-5 z-20 flex flex-col items-end text-right"
@@ -469,21 +451,13 @@ export default function Hero() {
                   <MapPin className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                   <span>Kampala, Uganda</span>
                 </div>
-                <div className="mt-1.5 h-[1px] w-24 bg-gradient-to-l from-white/50 to-transparent" />
+                <div className="mt-1.5 h-[1px] w-20 bg-gradient-to-l from-white/40 to-transparent" />
               </motion.div>
-
-              {/* Top-Right Clean Editorial Coordinate Mark */}
-              <div className="absolute top-5 right-5 z-20 text-right pointer-events-none">
-                <span className="text-[11px] font-mono text-stone-300 tracking-wider">
-                  00°18′N · 32°34′E
-                </span>
-                <div className="mt-1 h-[1.5px] w-10 ml-auto bg-emerald-400/80" />
-              </div>
             </motion.div>
           </motion.div>
         </div>
 
-        {/* Full-Width Creative Developer Metrics Strip Below Hero Split */}
+        {/* Clean Summary Strip Below Hero Split */}
         <motion.div 
           variants={itemVariants}
           initial="hidden"
@@ -491,19 +465,19 @@ export default function Hero() {
           className="mt-12 pt-8 border-t border-white/10 grid grid-cols-2 lg:grid-cols-4 gap-3.5 w-full text-left"
         >
           <div className="p-4 rounded-2xl bg-slate-900/40 border border-white/10 hover:border-cyan-400/30 transition-all duration-300 backdrop-blur-sm group">
-            <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 block group-hover:text-cyan-400 transition-colors">Specialization</span>
-            <span className="text-sm sm:text-base font-bold text-white font-sans mt-0.5 block">Creative Engineering</span>
+            <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 block group-hover:text-cyan-400 transition-colors">What I Do</span>
+            <span className="text-sm sm:text-base font-bold text-white font-sans mt-0.5 block">UI/UX &amp; Engineering</span>
           </div>
           <div className="p-4 rounded-2xl bg-slate-900/40 border border-white/10 hover:border-cyan-400/30 transition-all duration-300 backdrop-blur-sm group">
-            <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 block group-hover:text-cyan-400 transition-colors">Shipped Work</span>
-            <span className="text-sm sm:text-base font-bold text-white font-sans mt-0.5 block tabular-nums">12+ Production Apps</span>
+            <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 block group-hover:text-cyan-400 transition-colors">Track Record</span>
+            <span className="text-sm sm:text-base font-bold text-white font-sans mt-0.5 block tabular-nums">12+ Shipped Projects</span>
           </div>
           <div className="p-4 rounded-2xl bg-slate-900/40 border border-white/10 hover:border-cyan-400/30 transition-all duration-300 backdrop-blur-sm group">
-            <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 block group-hover:text-amber-400 transition-colors">Primary Role</span>
+            <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 block group-hover:text-amber-400 transition-colors">Role</span>
             <span className="text-sm sm:text-base font-bold text-white font-sans mt-0.5 block">UI/UX Developer</span>
           </div>
           <div className="p-4 rounded-2xl bg-slate-900/40 border border-white/10 hover:border-cyan-400/30 transition-all duration-300 backdrop-blur-sm group">
-            <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 block group-hover:text-emerald-400 transition-colors">Location</span>
+            <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 block group-hover:text-emerald-400 transition-colors">Based In</span>
             <span className="text-sm sm:text-base font-bold text-white font-sans mt-0.5 block">Kampala, Uganda</span>
           </div>
         </motion.div>
@@ -547,10 +521,10 @@ export default function Hero() {
                 </div>
                 <div className="flex-1">
                   <h3 className="text-lg font-bold text-white tracking-wide font-sans flex items-center gap-2">
-                    <span>Authorized Download Only</span>
+                    <span>Download CV</span>
                   </h3>
                   <p className="mt-2 text-zinc-400 text-xs sm:text-sm font-normal leading-relaxed">
-                    Access to Atamba Joel's professional CV is restricted to authorized personnel. Please enter the required security passcode to proceed with the download.
+                    Enter the 4-digit passcode to download Atamba Joel&apos;s CV, or request a copy directly below.
                   </p>
                 </div>
               </div>
@@ -558,7 +532,7 @@ export default function Hero() {
               {/* Password Input Field */}
               <div className="mt-5 bg-white/[0.02] border border-white/5 rounded-xl p-4 flex flex-col gap-2.5">
                 <label className="text-[11px] font-mono tracking-wider text-zinc-400 uppercase">
-                  Security Passcode
+                  Passcode
                 </label>
                 <div className="relative">
                   <input

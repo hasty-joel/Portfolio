@@ -20,22 +20,22 @@ export default function Certifications() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="mb-16">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
+        <div className="mb-14">
+          <motion.span
+            initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-cyan-500/15 bg-cyan-500/5 text-cyan-400 text-[10px] font-mono tracking-widest uppercase mb-3"
+            className="text-xs font-mono text-cyan-400 tracking-wider block mb-2"
           >
-            <span>CERTIFICATIONS</span>
-          </motion.div>
+            07 — Credentials
+          </motion.span>
           
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-3xl sm:text-5xl font-bold tracking-tight text-white font-sans uppercase"
+            className="text-3xl sm:text-5xl font-bold tracking-tight text-white font-sans"
           >
             Certifications
           </motion.h2>

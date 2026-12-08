@@ -135,24 +135,24 @@ export default function Contact() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="mb-16">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
+        <div className="mb-14">
+          <motion.span
+            initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-cyan-500/15 bg-cyan-500/5 text-cyan-400 text-[10px] font-mono tracking-widest uppercase mb-3"
+            className="text-xs font-mono text-cyan-400 tracking-wider block mb-2"
           >
-            <span>CONTACT</span>
-          </motion.div>
+            10 — Contact
+          </motion.span>
           
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-3xl sm:text-5xl font-bold tracking-tight text-white font-sans uppercase"
+            className="text-3xl sm:text-5xl font-bold tracking-tight text-white font-sans"
           >
-            Get In Touch
+            Let&apos;s Work Together
           </motion.h2>
         </div>
 
@@ -327,7 +327,7 @@ export default function Contact() {
                         value={formData.subject}
                         onChange={handleChange}
                         className="w-full px-4 py-3 rounded-xl border border-white/10 bg-slate-800/80 text-xs sm:text-sm font-medium text-white placeholder-zinc-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/20 transition-all"
-                        placeholder="Project blueprint details..."
+                        placeholder="What are we working on?"
                       />
                     </div>
 
@@ -340,7 +340,7 @@ export default function Contact() {
                         value={formData.message}
                         onChange={handleChange}
                         className="w-full px-4 py-3 rounded-xl border border-white/10 bg-slate-800/80 text-xs sm:text-sm font-medium text-white placeholder-zinc-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/20 transition-all resize-none"
-                        placeholder="Describe your design specifications or opportunities..."
+                        placeholder="Share a quick note about your project, timeline, or role..."
                       />
                     </div>
 
@@ -351,16 +351,16 @@ export default function Contact() {
                     <button
                       type="submit"
                       disabled={submitting || !formData.name || !formData.email || !formData.message}
-                      className="w-full py-3.5 rounded-xl bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400 disabled:from-zinc-800 disabled:to-zinc-800 disabled:text-zinc-600 text-xs font-bold text-white shadow-lg shadow-red-500/20 hover:scale-[1.01] transition-all cursor-pointer flex items-center justify-center gap-2 group"
+                      className="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-sky-500 hover:from-cyan-400 hover:to-sky-400 disabled:from-zinc-800 disabled:to-zinc-800 disabled:text-zinc-600 text-xs font-bold text-slate-950 shadow-lg shadow-cyan-500/20 hover:scale-[1.01] transition-all cursor-pointer flex items-center justify-center gap-2 group"
                     >
                       {submitting ? (
                         <>
-                          <Loader2 className="w-4 h-4 animate-spin text-zinc-400" />
-                          <span>Routing Message...</span>
+                          <Loader2 className="w-4 h-4 animate-spin text-slate-800" />
+                          <span>Sending...</span>
                         </>
                       ) : (
                         <>
-                          <span>Send Secure Message</span>
+                          <span>Send Message</span>
                           <Send className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                         </>
                       )}
@@ -384,9 +384,9 @@ export default function Contact() {
                       <Check className="w-8 h-8 text-white stroke-[3]" />
                     </motion.div>
 
-                    <h3 className="text-xl font-bold text-white tracking-wide font-sans mb-2">Message Encoded!</h3>
+                    <h3 className="text-xl font-bold text-white tracking-wide font-sans mb-2">Message sent!</h3>
                     <p className="text-zinc-400 text-sm font-normal max-w-sm mb-6 leading-relaxed">
-                      Thank you for reaching out! Your submission has successfully parsed, and Atamba Joel's digital relays have cataloged your interest. Expect a response soon.
+                      Thanks for reaching out—I&apos;ve received your message and will get back to you within 24 hours.
                     </p>
 
                     <button
