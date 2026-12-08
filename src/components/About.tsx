@@ -98,50 +98,43 @@ export default function About() {
               <div className="absolute inset-0 rounded-2xl bg-gradient-to-tr from-sky-500/20 via-cyan-500/20 to-red-500/20 blur-xl opacity-40 group-hover:opacity-75 transition-all duration-500 -z-10" />
               <div className="absolute inset-0 rounded-2xl border border-cyan-500/20 scale-102 pointer-events-none -z-10 group-hover:scale-105 transition-transform duration-500" />
 
-              {/* Main portrait body representing cybernetic developer avatar */}
+              {/* Main portrait body representing developer portrait */}
               <div className="w-full h-full rounded-2xl overflow-hidden border border-white/10 bg-[#0f172a] flex flex-col justify-between p-6 relative">
-                {/* Tech dotted backing matrix */}
-                <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#06b6d4_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none" />
-                
+                {/* Full-bleed Portrait Image filling the card */}
+                <div className="absolute inset-0 z-0 overflow-hidden">
+                  <img
+                    src="/assets/aistudio/Futuristic_Developer_Portfolio_Portrait_de86ced4.webp"
+                    alt="Atamba Joel"
+                    className="w-full h-full object-cover object-[50%_10%] scale-[1.35] origin-[50%_12%] brightness-95 group-hover:scale-[1.4] group-hover:brightness-105 transition-all duration-700"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#050811] via-[#050811]/25 to-[#050811]/70 pointer-events-none" />
+                </div>
+
                 {/* Top status rail */}
-                <div className="flex items-center justify-between text-[10px] font-mono text-zinc-500 relative z-10">
+                <div className="flex items-center justify-between text-[10px] font-mono text-stone-200 relative z-10">
                   <div className="flex items-center gap-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
                     <span>UI/UX DEVELOPER</span>
                   </div>
-                  <span>UGANDA</span>
-                </div>
-
-                {/* Styled Center Portrait visual with real photo */}
-                <div className="w-36 h-36 rounded-2xl overflow-hidden border-2 border-cyan-400/40 mx-auto relative shadow-[0_0_35px_rgba(6,182,212,0.3)] group-hover:scale-105 group-hover:border-cyan-300 transition-all duration-500">
-                  <img
-                    src="/assets/aistudio/Futuristic_Developer_Portfolio_Portrait_de86ced4.webp"
-                    alt="Atamba Joel"
-                    className="w-full h-full object-cover object-[50%_12%] scale-[1.7] origin-[50%_16%] brightness-95 group-hover:brightness-105 transition-all duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a]/70 via-transparent to-transparent pointer-events-none" />
-                  <div className="absolute bottom-1.5 left-2 right-2 flex items-center justify-between text-[9px] font-mono text-cyan-300 bg-black/60 backdrop-blur-xs px-2 py-0.5 rounded">
-                    <span>STATUS</span>
-                    <span className="flex items-center gap-1 font-semibold text-emerald-400">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                      ACTIVE
-                    </span>
-                  </div>
+                  <span className="flex items-center gap-1.5 text-emerald-400 font-semibold">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    ACTIVE
+                  </span>
                 </div>
 
                 {/* Bottom bio card */}
-                <div className="space-y-2 relative z-10 pt-2 border-t border-white/5">
+                <div className="space-y-2 relative z-10 pt-3 border-t border-white/15">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <MapPin className="w-3.5 h-3.5 text-cyan-400" />
-                      <span className="text-xs text-zinc-300 font-medium">Kampala, Uganda</span>
+                      <span className="text-xs text-stone-100 font-medium">Kampala, Uganda</span>
                     </div>
-                    <span className="text-[10px] font-mono text-zinc-500">UTC+3</span>
+                    <span className="text-[10px] font-mono text-stone-300">UTC+3</span>
                   </div>
                   
                   <div className="flex items-center gap-2">
                     <Network className="w-3.5 h-3.5 text-amber-400" />
-                    <span className="text-xs text-zinc-300 font-medium">UI/UX &amp; Networking</span>
+                    <span className="text-xs text-stone-100 font-medium">UI/UX &amp; Networking</span>
                   </div>
                 </div>
               </div>
