@@ -4,6 +4,7 @@ import { ArrowRight, Download, Send, X, Lock, Code2, MapPin } from 'lucide-react
 import Magnetic from './Magnetic';
 import { HERO_DATA } from '../data';
 import { downloadProfessionalCV } from '../utils/pdfGenerator';
+import { triggerInquiryPreset } from './Services';
 
 export default function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -185,7 +186,18 @@ export default function Hero() {
             animate="visible"
             className="lg:col-span-7 flex flex-col justify-center items-center lg:items-start text-center lg:text-left"
           >
-            {/* Clean Unboxed Role Metadata Kicker */}
+            {/* Live Availability Indicator & Clean Unboxed Role Metadata Kicker */}
+            <motion.div
+              variants={itemVariants}
+              className="flex items-center justify-center lg:justify-start gap-2 text-[11px] font-mono text-emerald-400 tracking-wide mb-2.5"
+            >
+              <span className="relative flex h-2 w-2 shrink-0">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
+              </span>
+              <span>Available for Hire · Freelance, Contracts &amp; Full-Time</span>
+            </motion.div>
+
             <motion.div 
               variants={itemVariants}
               className="flex flex-wrap items-center justify-center lg:justify-start gap-x-2.5 gap-y-1 text-xs sm:text-sm font-mono text-zinc-400 tracking-wide mb-5"
@@ -291,12 +303,29 @@ export default function Hero() {
             >
               <Magnetic range={70} strength={0.4}>
                 <button 
-                  onClick={() => handleScrollTo('projects')}
-                  data-cursor-label="VIEW"
+                  onClick={() =>
+                    triggerInquiryPreset({
+                      preset: 'freelance',
+                      subject: 'Project Booking Inquiry',
+                      message: 'Hi Joel, I would like to book a project with you. Here is what I am looking to build:',
+                    })
+                  }
+                  data-cursor-label="BOOK"
                   className="w-full sm:w-auto px-7 py-3.5 rounded-full bg-gradient-to-r from-cyan-500 via-sky-500 to-cyan-400 hover:from-cyan-400 hover:to-sky-400 text-sm font-bold text-slate-950 shadow-xl shadow-cyan-500/25 flex items-center justify-center gap-2.5 hover:scale-[1.03] active:scale-[0.98] transition-all cursor-pointer group tracking-wide whitespace-nowrap shrink-0"
                 >
+                  <Send className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  <span>Book a Project</span>
+                </button>
+              </Magnetic>
+
+              <Magnetic range={70} strength={0.4}>
+                <button 
+                  onClick={() => handleScrollTo('projects')}
+                  data-cursor-label="VIEW"
+                  className="w-full sm:w-auto px-7 py-3.5 rounded-full border border-white/15 hover:border-cyan-400/60 bg-slate-900/60 hover:bg-slate-900/90 text-sm font-semibold text-zinc-100 hover:text-white flex items-center justify-center gap-2 hover:scale-[1.03] active:scale-[0.98] transition-all cursor-pointer group backdrop-blur-md shadow-lg shadow-black/30 whitespace-nowrap shrink-0"
+                >
                   <span>Explore Work</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform text-cyan-400" />
                 </button>
               </Magnetic>
 
@@ -304,21 +333,10 @@ export default function Hero() {
                 <button 
                   onClick={openConfirmModal}
                   data-cursor-label="CV"
-                  className="w-full sm:w-auto px-7 py-3.5 rounded-full border border-white/15 hover:border-cyan-400/60 bg-slate-900/60 hover:bg-slate-900/90 text-sm font-semibold text-zinc-100 hover:text-white flex items-center justify-center gap-2 hover:scale-[1.03] active:scale-[0.98] transition-all cursor-pointer group backdrop-blur-md shadow-lg shadow-black/30 whitespace-nowrap shrink-0"
-                >
-                  <Download className="w-4 h-4 group-hover:translate-y-0.5 transition-transform text-cyan-400" />
-                  <span>Download CV</span>
-                </button>
-              </Magnetic>
-
-              <Magnetic range={70} strength={0.4}>
-                <button 
-                  onClick={() => handleScrollTo('contact')}
-                  data-cursor-label="TALK"
                   className="w-full sm:w-auto px-6 py-3.5 rounded-full border border-white/10 hover:border-white/25 bg-white/[0.02] hover:bg-white/[0.06] text-sm font-semibold text-zinc-300 hover:text-white flex items-center justify-center gap-2 hover:scale-[1.03] active:scale-[0.98] transition-all cursor-pointer backdrop-blur-sm whitespace-nowrap shrink-0"
                 >
-                  <Send className="w-3.5 h-3.5 text-zinc-400 group-hover:text-cyan-400 transition-colors" />
-                  <span>Let's Connect</span>
+                  <Download className="w-3.5 h-3.5 text-cyan-400" />
+                  <span>Download CV</span>
                 </button>
               </Magnetic>
             </motion.div>
@@ -577,20 +595,36 @@ export default function Hero() {
               </div>
 
               {/* Action Buttons */}
-              <div className="mt-6 flex items-center justify-end gap-3 border-t border-white/5 pt-4">
+              <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-white/5 pt-4">
                 <button
-                  onClick={() => setShowConfirmModal(false)}
-                  className="px-4 py-2 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white bg-transparent hover:bg-white/5 border border-transparent hover:border-white/10 transition-all cursor-pointer"
+                  type="button"
+                  onClick={() => {
+                    setShowConfirmModal(false);
+                    triggerInquiryPreset({
+                      preset: 'cv',
+                      subject: 'CV & Hiring Availability Request',
+                      message: 'Hi Joel, could you please share your CV and current availability?',
+                    });
+                  }}
+                  className="text-[11px] font-medium text-cyan-400 hover:text-cyan-300 underline underline-offset-4 transition-colors cursor-pointer"
                 >
-                  Cancel
+                  No passcode? Request CV directly
                 </button>
-                <button
-                  onClick={handleConfirmDownload}
-                  className="flex items-center gap-1.5 px-5 py-2 rounded-lg bg-gradient-to-r from-amber-500 to-red-500 hover:from-amber-400 hover:to-red-400 text-xs font-bold text-black hover:scale-[1.02] transition-all cursor-pointer shadow-lg shadow-amber-500/10"
-                >
-                  <Download className="w-3.5 h-3.5" />
-                  <span>Unlock & Download</span>
-                </button>
+                <div className="flex items-center gap-3 self-end sm:self-auto">
+                  <button
+                    onClick={() => setShowConfirmModal(false)}
+                    className="px-4 py-2 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white bg-transparent hover:bg-white/5 border border-transparent hover:border-white/10 transition-all cursor-pointer"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    onClick={handleConfirmDownload}
+                    className="flex items-center gap-1.5 px-5 py-2 rounded-lg bg-gradient-to-r from-amber-500 to-red-500 hover:from-amber-400 hover:to-red-400 text-xs font-bold text-black hover:scale-[1.02] transition-all cursor-pointer shadow-lg shadow-amber-500/10"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span>Unlock &amp; Download</span>
+                  </button>
+                </div>
               </div>
             </motion.div>
           </div>

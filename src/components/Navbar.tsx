@@ -142,13 +142,13 @@ export default function Navbar({ theme, onThemeChange }: NavbarProps) {
 
           {/* Action Button & Theme Selector Dropdown (Desktop) */}
           <div className="hidden lg:flex items-center gap-3">
-            {/* Let's Talk CTA */}
+            {/* Book a Project CTA */}
             <a
               href="#contact"
               onClick={(e) => handleNavClick(e, 'contact')}
               className="flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-cyan-500 to-sky-500 hover:from-cyan-400 hover:to-sky-400 text-xs font-semibold text-white shadow-md shadow-cyan-500/20 hover:scale-105 transition-all cursor-pointer"
             >
-              <span>Let's Talk</span>
+              <span>Book a Project</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
 
@@ -302,7 +302,7 @@ export default function Navbar({ theme, onThemeChange }: NavbarProps) {
                     onClick={(e) => handleNavClick(e, 'contact')}
                     className="w-full flex items-center justify-center gap-2 py-2 px-4 rounded-lg bg-gradient-to-r from-sky-500 to-cyan-500 hover:from-sky-400 hover:to-cyan-400 text-xs font-semibold text-white transition-all cursor-pointer shadow-md"
                   >
-                    <span>Hire Joel</span>
+                    <span>Book a Project</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </a>
                 </div>

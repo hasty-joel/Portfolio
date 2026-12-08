@@ -6,6 +6,7 @@ import Hero from './components/Hero';
 import About from './components/About';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
+import Services from './components/Services';
 import Experience from './components/Experience';
 import Certifications from './components/Certifications';
 import GitHubTracker from './components/GitHubTracker';
@@ -119,6 +120,21 @@ export default function App() {
                   {/* Shared Layout Projects Showcase */}
                   <ScrollReveal>
                     <Projects />
+                  </ScrollReveal>
+                </motion.div>
+              </AnimatePresence>
+
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={`services-${theme}`}
+                  initial={{ opacity: 0, y: 15 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -15 }}
+                  transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  {/* Outcome-Focused Services & Hiring Section */}
+                  <ScrollReveal>
+                    <Services />
                   </ScrollReveal>
                 </motion.div>
               </AnimatePresence>

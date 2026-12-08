@@ -1,13 +1,78 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Mail, Github, Linkedin, MessageSquare, Send, Check, Loader2, Sparkles } from 'lucide-react';
+import { Mail, Github, Linkedin, MessageSquare, Send, Check, Loader2, Clock } from 'lucide-react';
 import confetti from 'canvas-confetti';
+import type { InquiryPresetDetail } from './Services';
+
+const INQUIRY_PRESETS: {
+  id: InquiryPresetDetail['preset'];
+  label: string;
+  subject: string;
+  message: string;
+}[] = [
+  {
+    id: 'freelance',
+    label: 'Freelance Project',
+    subject: 'Project Booking Inquiry',
+    message: 'Hi Joel, I would like to book a project with you. Here is what I am looking to build:',
+  },
+  {
+    id: 'fulltime',
+    label: 'Full-Time Role',
+    subject: 'Full-Time / Contract Role Opportunity',
+    message: 'Hi Joel, we are interested in discussing a UI/UX Developer or Software Engineering role with you:',
+  },
+  {
+    id: 'networking',
+    label: 'Network Setup',
+    subject: 'Computer Networking Setup & Support',
+    message: 'Hi Joel, I need assistance with network setup, configuration, or troubleshooting:',
+  },
+  {
+    id: 'cv',
+    label: 'Request CV',
+    subject: 'CV & Hiring Availability Request',
+    message: 'Hi Joel, could you please share your CV and current availability?',
+  },
+];
 
 export default function Contact() {
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
+  const [selectedPreset, setSelectedPreset] = useState<InquiryPresetDetail['preset'] | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
+  const lastAutoMessageRef = useRef<string>('');
+  const nameInputRef = useRef<HTMLInputElement>(null);
+
+  const applyPreset = (detail: InquiryPresetDetail) => {
+    setSubmitted(false);
+    setSelectedPreset(detail.preset);
+    setFormData((prev) => {
+      const canReplaceMessage = !prev.message.trim() || prev.message === lastAutoMessageRef.current;
+      const nextMessage = detail.message && canReplaceMessage ? detail.message : prev.message;
+      if (detail.message && canReplaceMessage) {
+        lastAutoMessageRef.current = detail.message;
+      }
+      return {
+        ...prev,
+        subject: detail.subject,
+        message: nextMessage,
+      };
+    });
+    setTimeout(() => nameInputRef.current?.focus({ preventScroll: true }), 250);
+  };
+
+  useEffect(() => {
+    const handleInquiryEvent = (e: Event) => {
+      const customEvent = e as CustomEvent<InquiryPresetDetail>;
+      if (customEvent.detail) {
+        applyPreset(customEvent.detail);
+      }
+    };
+    window.addEventListener('portfolio:inquiry', handleInquiryEvent);
+    return () => window.removeEventListener('portfolio:inquiry', handleInquiryEvent);
+  }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -96,9 +161,15 @@ export default function Contact() {
           
           {/* Left Column: Direct Links */}
           <div className="lg:col-span-5 space-y-6">
-            <p className="text-zinc-400 text-sm sm:text-base font-normal leading-relaxed mb-8">
-              Have a project idea, question, or opportunity? Let's connect.
-            </p>
+            <div className="space-y-3 mb-8">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 text-emerald-400 text-[11px] font-mono">
+                <Clock className="w-3.5 h-3.5 shrink-0" />
+                <span>Replies within 24 hours · Remote &amp; Kampala</span>
+              </div>
+              <p className="text-zinc-400 text-sm sm:text-base font-normal leading-relaxed">
+                Ready to hire for a role, book a UI/UX build, or set up your network? Choose a preset or reach out directly.
+              </p>
+            </div>
 
             {/* Social channels grid */}
             <div className="space-y-4">
@@ -187,10 +258,43 @@ export default function Contact() {
                     onSubmit={handleFormSubmit}
                     className="w-full space-y-5"
                   >
+                    {/* Quick Inquiry Intent Presets */}
+                    <div className="space-y-2">
+                      <label className="text-[10px] font-mono text-zinc-400 uppercase tracking-widest block">
+                        Inquiry Type
+                      </label>
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        {INQUIRY_PRESETS.map((item) => {
+                          const isSelected = selectedPreset === item.id;
+                          return (
+                            <button
+                              key={item.id}
+                              type="button"
+                              onClick={() =>
+                                applyPreset({
+                                  preset: item.id,
+                                  subject: item.subject,
+                                  message: item.message,
+                                })
+                              }
+                              className={`px-3 py-2 rounded-xl border text-[11px] font-semibold transition-all cursor-pointer text-center whitespace-nowrap ${
+                                isSelected
+                                  ? 'border-cyan-400/70 bg-cyan-500/20 text-white shadow-sm shadow-cyan-500/20'
+                                  : 'border-white/10 bg-slate-800/70 text-zinc-400 hover:text-white hover:border-white/25'
+                              }`}
+                            >
+                              {item.label}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                       <div className="space-y-1.5">
                         <label className="text-[10px] font-mono text-zinc-400 uppercase tracking-widest">Name</label>
                         <input 
+                          ref={nameInputRef}
                           type="text" 
                           name="name"
                           required
