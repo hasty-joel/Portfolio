@@ -234,9 +234,9 @@ app.get("/api/github/:username", async (req, res) => {
   
   const joelCalendarData = getCalendarAndStreaks(username);
   const fallbackJoelData = {
-    username: username,
+    username: "hasty-joel",
     name: "Atamba Joel",
-    avatarUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80",
+    avatarUrl: "https://avatars.githubusercontent.com/u/193331472?v=4",
     bio: "Full-Stack Developer & UI/UX Designer | President of STAHIZA ICT Club | Passionate about AI & Web Engineering",
     publicRepos: 18,
     followers: 47,
@@ -318,36 +318,54 @@ app.get("/api/github/:username", async (req, res) => {
       .sort((a, b) => b.percentage - a.percentage)
       .slice(0, 4);
 
-    // Fetch user events to build real contributions for recent days
+    // Fetch real 365-day contribution calendar first, falling back to recent events
     let eventCounts: { [date: string]: number } = {};
     try {
-      const eventsRes = await fetch(`https://api.github.com/users/${username}/events?per_page=100`, {
-        headers: { "User-Agent": "aistudio-portfolio-proxy" }
-      });
-      
-      if (eventsRes.ok) {
-        const events = await eventsRes.json();
-        if (Array.isArray(events)) {
-          events.forEach((event: any) => {
-            if (event.created_at) {
-              const dateStr = event.created_at.split('T')[0];
-              const validContributionTypes = [
-                'PushEvent', 'PullRequestEvent', 'IssuesEvent', 
-                'IssueCommentEvent', 'CommitCommentEvent', 'CreateEvent'
-              ];
-              if (validContributionTypes.includes(event.type)) {
-                let inc = 1;
-                if (event.type === 'PushEvent' && event.payload && Array.isArray(event.payload.commits)) {
-                  inc = event.payload.commits.length;
-                }
-                eventCounts[dateStr] = (eventCounts[dateStr] || 0) + inc;
-              }
+      const contribRes = await fetch(`https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(userData.login)}?y=last`);
+      if (contribRes.ok) {
+        const contribData = await contribRes.json();
+        if (Array.isArray(contribData?.contributions)) {
+          contribData.contributions.forEach((entry: any) => {
+            if (entry?.date && typeof entry.count === 'number') {
+              eventCounts[entry.date] = entry.count;
             }
           });
         }
       }
     } catch (e) {
-      console.warn(`Could not fetch events for ${username}:`, e);
+      console.warn(`Could not fetch contribution calendar for ${username}:`, e);
+    }
+
+    if (Object.keys(eventCounts).length === 0) {
+      try {
+        const eventsRes = await fetch(`https://api.github.com/users/${username}/events?per_page=100`, {
+          headers: { "User-Agent": "aistudio-portfolio-proxy" }
+        });
+        
+        if (eventsRes.ok) {
+          const events = await eventsRes.json();
+          if (Array.isArray(events)) {
+            events.forEach((event: any) => {
+              if (event.created_at) {
+                const dateStr = event.created_at.split('T')[0];
+                const validContributionTypes = [
+                  'PushEvent', 'PullRequestEvent', 'IssuesEvent', 
+                  'IssueCommentEvent', 'CommitCommentEvent', 'CreateEvent'
+                ];
+                if (validContributionTypes.includes(event.type)) {
+                  let inc = 1;
+                  if (event.type === 'PushEvent' && event.payload && Array.isArray(event.payload.commits)) {
+                    inc = event.payload.commits.length;
+                  }
+                  eventCounts[dateStr] = (eventCounts[dateStr] || 0) + inc;
+                }
+              }
+            });
+          }
+        }
+      } catch (e) {
+        console.warn(`Could not fetch events for ${username}:`, e);
+      }
     }
 
     const { calendar, streaks, contributions } = getCalendarAndStreaks(userData.login, eventCounts);
